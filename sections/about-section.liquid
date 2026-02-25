@@ -1,0 +1,62 @@
+{{ 'about-section.css' | asset_url | stylesheet_tag }}
+
+<div class="about-section" data-aos="fade-up">
+  <div class="about-section-wrapper">
+    <div class="about-section-image-wrapper">
+      {{ section.settings.image | image_url: width: 1200 | image_tag: class: 'about-section-image' }}
+    </div>
+    <div class="about-section-content">
+      <div class="about-section-content-text">
+        <span class="about-section-title">
+          {{ section.settings.title }}
+        </span>
+        <p class="about-section-text">{{ section.settings.text }}</p>
+        <a href="{{ section.settings.button_url }}" class="about-section-button">{{ section.settings.button_text }}</a>
+      </div>
+      {{ section.settings.logo | image_url: width: 300 | image_tag: class: 'about-section-logo' }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "About section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    }
+  ],
+  "presets": [
+    {
+      "name": "About section"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,151 @@
+{{ 'instafeed.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .instafeed--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+  @media (max-width: 768px) {
+   .instafeed--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+
+<div class="instafeed instafeed--{{ section.id }}" data-aos="fade-up">
+  <div class="instafeed-header">
+    <h2 class="instafeed-header-title">
+      {{ section.settings.title }}
+    </h2>
+    <a href="{{ section.settings.button_url }}" class="instafeed-button">
+      {{- section.settings.button_text -}}
+    </a>
+  </div>
+  <div id="insta-feed"></div> 
+  <!-- <div class="instafeed-swiper swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          {% if block.settings.image %}
+            {{ block.settings.image | image_url: width: 700 | image_tag: class: 'instafeed-item-image' }}
+          {% endif %}
+        </div>
+      {% endfor %}
+    </div>
+    
+  </div> -->
+</div>
+
+<script>
+  const swiperInstafeedGrid = () => {
+    const swiperInstafeed = document.querySelector('.instafeed-swiper');
+
+    if (swiperInstafeed) {
+      new Swiper(swiperInstafeed, {
+        slidesPerView: 1,
+        spaceBetween: 0,
+        breakpoints: {
+          1100: {
+            slidesPerView: 5,
+          },
+          992: {
+            slidesPerView: 4,
+          },
+          768: {
+            slidesPerView: 3,
+          },
+          500: {
+            slidesPerView: 2,
+          },
+        },
+      });
+    }
+  };
+
+  swiperInstafeedGrid();
+
+  document.addEventListener('shopify:section:load', swiperInstafeedGrid);
+</script>
+
+{% schema %}
+{
+  "name": "Instafeed",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "url",
+      "id": "button_url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 0,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 100,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instafeed"
+    }
+  ]
+}
+{% endschema %}

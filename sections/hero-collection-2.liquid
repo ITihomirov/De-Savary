@@ -1,0 +1,48 @@
+{{ 'hero-collection-second.css' | asset_url | stylesheet_tag }}
+
+{% assign images = collection.metafields.custom.images_for_hero.value %}
+
+<div class="hero-collection-second">
+  <div class="hero-collection-second-text-wrapper">
+    <h1 class="hero-collection-second-title">{{ collection.title }}</h1>
+    {% if collection.metafields.custom.subtitle != blank %}
+      <p class="hero-collection-second-subtitle">{{ collection.metafields.custom.subtitle }}</p>
+    {% endif %}
+  </div>
+  {% if collection.metafields.custom.video_for_collection_page != blank %}
+    {% assign video = collection.metafields.custom.video_for_collection_page.value %}
+    <div class="hero-collection-second-video-wrapper">
+      {{-
+        video
+        | video_tag: class: 'hero-collection-second-video', playsinline: true, muted: true, loop: true, autoplay: true
+      -}}
+    </div>
+  {% endif %}
+  <div class="hero-collection-second-bottom">
+    {% for item in images %}
+      {% if forloop.index == 1 %}
+        {{ item | image_url: width: 500 | image_tag: class: 'hero-collection-second-icon' }}
+      {% endif %}
+    {% endfor %}
+    <div class="hero-collection-second-desctiption">
+       {% if collection.metafields.custom.description != blank %}
+            {{ collection.metafields.custom.description }}
+          {% else %}
+            {{ collection.description }}
+          {% endif %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Collection hero 2",
+  "class": "collection-hero-wrapper",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection hero 2"
+    }
+  ]
+}
+{% endschema %}

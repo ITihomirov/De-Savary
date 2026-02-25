@@ -1,0 +1,164 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "hero_collection_all_Nwzqdt": {
+      "type": "hero-collection-all",
+      "custom_css": [],
+      "settings": {}
+    },
+    "rich_text_tCCCLQ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_bgnPgm": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "h1"
+          }
+        },
+        "text_j9x3Gm": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Shop for 48 hours only. EU orders will be shipped from 13th August.</p>"
+          }
+        },
+        "button_MbmbfP": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_bgnPgm",
+        "text_j9x3Gm",
+        "button_MbmbfP"
+      ],
+      "name": "t:sections.rich-text.presets.name",
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true
+      }
+    },
+    "the_edit_GyTEmr": {
+      "type": "the-edit",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "title_image": "shopify://shop_images/Subtitle.png",
+        "title": "The Wedding Edit",
+        "text": "Wedding season is upon us. At Jane & Tash we're sharing our styling recommendations featuring our latest arrival, the Mongolian Coat. From a garden reception to a modern bridal look discover how we'd wear this wardrobe must-have.",
+        "button_text": "READ MORE",
+        "image": "shopify://shop_images/the-edit.png",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 90
+      }
+    },
+    "instafeed_6W6bLf": {
+      "type": "instafeed",
+      "blocks": {
+        "item_QgpAUU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_w4tpQn": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_EhFYNK": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_DrMfpp": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_necWxe": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_QgpAUU",
+        "item_w4tpQn",
+        "item_EhFYNK",
+        "item_DrMfpp",
+        "item_necWxe"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "italic_text_HWdqPA": {
+      "type": "italic-text",
+      "settings": {
+        "richtext": "<p>About de Savary London</p>",
+        "text": "de Savary London is a luxury outerwear brand distinguished by its craftsmanship and timeless design. Each piece, made from high quality fabrics with impeccable attention to detail, captures a quiet elegance and artistry, elevating everyday style into something truly refined."
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "hero_collection_all_Nwzqdt",
+    "rich_text_tCCCLQ",
+    "product-grid",
+    "the_edit_GyTEmr",
+    "instafeed_6W6bLf",
+    "italic_text_HWdqPA"
+  ]
+}

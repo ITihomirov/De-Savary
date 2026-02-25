@@ -1,0 +1,103 @@
+{% schema %}
+{
+  "name": "Static Page Grid",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Explore More"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "page",
+      "name": "Page Block",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Page Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Lorem Ipsum"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Page Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Static Page Grid",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+<style>
+  .static-page-grid {
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    padding: 20px 0;
+  }
+
+  .static-page-grid-item img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+    display: block;
+  }
+
+  .static-page-grid-item {
+    text-align: center;
+  }
+
+  .static-page-grid-item .title {
+    margin-top: 12px;
+    font-weight: 500;
+    font-size: 1rem;
+  }
+
+  .static-page-grid-item .subtitle {
+    font-size: 0.9rem;
+    color: #888;
+  }
+</style>
+{% endstylesheet %}
+
+{% render 'section-header', heading: section.settings.heading %}
+
+<div class="static-page-grid">
+  {% for block in section.blocks %}
+    <div class="static-page-grid-item">
+      {% if block.settings.link != blank %}
+        <a href="{{ block.settings.link }}">
+          {% if block.settings.image %}
+            <img src="{{ block.settings.image | image_url: width: 800 }}" alt="{{ block.settings.title }}">
+          {% endif %}
+        </a>
+      {% endif %}
+      <div class="title">{{ block.settings.title }}</div>
+      {% if block.settings.subtitle != blank %}
+        <div class="subtitle">{{ block.settings.subtitle }}</div>
+      {% endif %}
+    </div>
+  {% endfor %}
+</div>

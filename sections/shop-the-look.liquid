@@ -1,0 +1,167 @@
+{{ 'shop-the-look.css' | asset_url | stylesheet_tag }}
+{{ 'featured.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .shop-the-look--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+  }
+
+  /* Lower only the text on desktop */
+  .shop-the-look-text {
+      margin-top: 100px; /* Adds space above the text to lower it */
+      margin-bottom: 20px; /* Optional: Adds space below the text */
+  }
+
+  /* Ensure the logo remains unaffected */
+  .shop-the-look-logo-image {
+      margin: 0; /* Keeps logo spacing intact */
+  }
+
+  @media (max-width: 768px) {
+    .shop-the-look--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+
+    /* Reset text margin on mobile for tighter layout */
+    .shop-the-look-text {
+        margin-top: 0;
+    }
+  }
+</style>
+
+<div
+  class="shop-the-look shop-the-look--{{ section.id }} {% if template.name == 'collection' %} collection-hero-wrapper {% endif %}"
+  data-aos="fade-up"
+  style="background: {{ section.settings.background }};"
+>
+  <div class="shop-the-look-container">
+    <h2 class="shop-the-look-title">{{ section.settings.title }}</h2>
+    <div class="shop-the-look-wrapper">
+      <div class="shop-the-look-big-image-wrapper">
+        {% if section.settings.big_image != blank %}
+          {{ section.settings.big_image | image_url: width: 1200 | image_tag: class: 'shop-the-look-big-image' }}
+        {% endif %}
+      </div>
+      <div class="shop-the-look-main-content">
+        <div class="shop-the-look-text-with-logo">
+          <p class="shop-the-look-text">{{ section.settings.text }}</p>
+          {% if section.settings.logo_image != blank %}
+            {{ section.settings.logo_image | image_url: width: 200 | image_tag: class: 'shop-the-look-logo-image' }}
+          {% endif %}
+        </div>
+        <div class="shop-the-look-products-wrapper">
+          {% for block in section.blocks %}
+            <div class="shop-the-look-product-item">
+              {% if section.settings.show_price_item == true %}
+                {% render 'main-product-card', item: block.settings.product1, show_tag: false, show_price: true %}
+              {% else %}
+                {% render 'main-product-card', item: block.settings.product1, show_tag: false, show_price: false %}
+              {% endif %}
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Shop the look",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_price_item",
+      "label": "Show price",
+      "default": true
+    },
+    {
+      "type": "color",
+      "id": "background",
+      "label": "Background color",
+      "default": "#221f1c"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "big_image",
+      "label": "Big image"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo_image",
+      "label": "Logo image"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 92,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 30,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 92,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 62,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Featured product",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "product",
+          "id": "product1",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop the look"
+    }
+  ]
+}
+{% endschema %}

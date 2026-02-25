@@ -1,0 +1,148 @@
+.price-range {
+  gap: 28px;
+  padding-block-start: 4px;
+  display: grid;
+}
+
+.price-range .input-group {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 9px;
+}
+
+.range-group {
+  height: 4px;
+  border-radius: 6px;
+  position: relative;
+  background: #fff;
+}
+
+.range-group-bg {
+  content: "";
+  position: absolute;
+  left: var(--range-min);
+  right: calc(100% - var(--range-max));
+  top: 0;
+  bottom: 0;
+  background: brown;
+  z-index: 0;
+  border-radius: 6px;
+}
+
+.range-group .range {
+  pointer-events: none;
+  height: 4px;
+  vertical-align: top;
+  width: 100%;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  background: transparent;
+  margin-top: -6px;
+}
+
+.range-group .range:last-child {
+  position: absolute;
+  top: 0;
+}
+
+.input-group .text-with-input {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 19px;
+  color: #fff;
+  display: block;
+  letter-spacing: 0;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #fff;
+  pointer-events: auto;
+  -webkit-appearance: none;
+}
+
+input[type="range"]::-moz-range-thumb {
+  height: 17px;
+  width: 17px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid #fff;
+  pointer-events: auto;
+  -moz-appearance: none;
+}
+
+.range-group .range:last-child {
+  left: 0;
+}
+
+.range-group .range:last-child {
+  right: 0;
+}
+
+input[type="range"] {
+  -webkit-appearance: none;
+  appearance: none;
+  cursor: pointer;
+  background: transparent;
+}
+
+input[type="range"]::-webkit-slider-runnable-track {
+  -webkit-appearance: none;
+  padding: 0;
+  font: inherit;
+  outline: none;
+  background: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 4px;
+}
+
+/******** Firefox ********/
+input[type="range"]::-moz-range-track {
+  -webkit-appearance: none;
+  padding: 0;
+  font: inherit;
+  outline: none;
+  background: transparent;
+  box-sizing: border-box;
+  cursor: pointer;
+  height: 4px;
+}
+
+.filter-with-title-price {
+  width: 300px;
+}
+
+.input-group .input-text-bubble{
+    height: 40px !important;
+    border-radius: 0 !important;
+    height: 40px !important; 
+    width: 60px !important;
+    border: none !important;
+    box-shadow: none !important;
+    padding-left: 5px;
+    padding-right: 5px;
+    font-size: 14px;
+    line-height: 100%;
+    color: #221F1C;
+    font-weight: 400;
+}
+
+.input-group .input-text-bubble::placeholder{
+    font-size: 14px;
+    line-height: 100%;
+    color: #221F1C;
+    font-weight: 400;
+    opacity: 0.7;
+}
+
+
+.input-group .input-text-bubble:focus{
+    box-shadow: none !important;
+    outline: 0 !important;
+}

@@ -1,0 +1,95 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-search",
+      "blocks": {
+        "item_FjTrnb": {
+          "type": "item",
+          "settings": {
+            "collection": "bestsellers"
+          }
+        },
+        "item_pmdgHT": {
+          "type": "item",
+          "settings": {
+            "collection": "new-in"
+          }
+        }
+      },
+      "block_order": [
+        "item_FjTrnb",
+        "item_pmdgHT"
+      ],
+      "settings": {
+        "products_per_page": 16,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true
+      }
+    },
+    "instafeed_dwqQ3W": {
+      "type": "instafeed",
+      "blocks": {
+        "item_acax6p": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_CRNEHJ": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_yPEmHm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_jTj4fM": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_bptCBT": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_acax6p",
+        "item_CRNEHJ",
+        "item_yPEmHm",
+        "item_jTj4fM",
+        "item_bptCBT"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 20
+      }
+    }
+  },
+  "order": [
+    "main",
+    "instafeed_dwqQ3W"
+  ]
+}

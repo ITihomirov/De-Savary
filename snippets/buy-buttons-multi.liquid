@@ -1,0 +1,201 @@
+{% comment %}
+  Renders product buy-buttons.
+  Accepts:
+  - product: {Object} product object.
+  - block: {Object} passing the block information.
+  - product_form_id: {String} product form id.
+  - section_id: {String} id of section to which this snippet belongs.
+  - show_pickup_availability: {Boolean}
+{% endcomment %}
+
+{% assign main_price = main_price %}
+{% assign icon_button = icon_button %}
+
+{%- assign market_handle = localization.market.handle -%}
+{%- assign selected_variant = null -%}
+
+{%- for variant in product.variants -%}
+  {%- assign variant_title = variant.title | upcase -%}
+  {%- if variant.available -%}
+    {%- if market_handle == 'usa' and variant_title contains 'US' -%}
+      {%- assign selected_variant = variant -%}
+      {%- break -%}
+    {%- elsif market_handle != 'usa' and variant_title contains 'UK' -%}
+      {%- assign selected_variant = variant -%}
+      {%- break -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+
+{%- unless selected_variant -%}
+  {%- assign selected_variant = product.selected_or_first_available_variant -%}
+{%- endunless -%}
+
+<div
+  class="
+    {{ market_handle }}
+    buy-buttons-wrapper-main {% for tag in product.tags %}
+      {% assign tag_title_pre_btn = tag | downcase %}
+      {% if settings.show_preorder == true %}
+        {% if tag_title_pre_btn == 'pre-order' or tag_title_pre_btn == 'pre order' %}
+        {% if selected_variant.inventory_quantity <= 0 %} out-of-stockk {% else %} in-stockk {% endif %}
+        {% endif %}
+      {% endif %}
+    {% endfor %}
+  "
+>
+  {%- if product != blank -%}
+    {%- liquid
+      assign gift_card_recipient_feature_active = false
+      if block.settings.show_gift_card_recipient and product.gift_card?
+        assign gift_card_recipient_feature_active = true
+      endif
+
+      assign show_dynamic_checkout = false
+      if block.settings.show_dynamic_checkout and gift_card_recipient_feature_active == false
+        assign show_dynamic_checkout = true
+      endif
+    -%}
+
+    <product-form
+      class="product-form"
+      data-hide-errors="{{ gift_card_recipient_feature_active }}"
+      data-section-id="{{ section.id }}"
+    >
+      <div class="product-form__error-message-wrapper" role="alert" hidden>
+        <!-- error icon -->
+        <svg aria-hidden="true" focusable="false" class="icon icon-error" viewBox="0 0 13 13">
+          <circle cx="6.5" cy="6.5" r="5.5" fill="#EB001B" stroke="#EB001B" stroke-width="0.7"/>
+          <path d="M5.874 3.53L5.974 7.57H7.027L7.127 3.53H5.874ZM6.501 9.66C6.881 9.66 7.182 9.373 7.182 9.005C7.182 8.637 6.881 8.349 6.501 8.349C6.121 8.349 5.82 8.637 5.82 9.005C5.82 9.373 6.121 9.66 6.501 9.66Z" fill="white"/>
+        </svg>
+        <span class="product-form__error-message"></span>
+      </div>
+
+      {%- form 'product',
+        product,
+        id: product_form_id,
+        class: 'form',
+        novalidate: 'novalidate',
+        data-type: 'add-to-cart-form'
+      -%}
+        <input
+          type="hidden"
+          name="id"
+          value="{{ selected_variant.id }}"
+          {% if selected_variant.available == false or selected_variant == null %}
+            disabled
+          {% endif %}
+          class="product-variant-id"
+        >
+
+        {%- if gift_card_recipient_feature_active -%}
+          {%- render 'gift-card-recipient-form', product: product, form: form, section: section -%}
+        {%- endif -%}
+
+        <div class="product-form__buttons">
+          {%- liquid
+            assign check_against_inventory = true
+            if selected_variant.inventory_management != 'shopify' or selected_variant.inventory_policy == 'continue'
+              assign check_against_inventory = false
+            endif
+            if selected_variant.quantity_rule.min > selected_variant.inventory_quantity and check_against_inventory
+              assign quantity_rule_soldout = true
+            endif
+          -%}
+          <button
+            id="ProductSubmitButton-{{ section_id }}"
+            type="submit"
+            name="add"
+            class="product-form__submit button button--full-width {% if show_dynamic_checkout %}button--secondary{% else %}button--primary{% endif %}"
+            {% if selected_variant.available == false or quantity_rule_soldout or selected_variant == null %}
+              disabled
+            {% endif %}
+          >
+            <div class="product-form__submit-wrap">
+              {% if icon_button == true %}
+                {% render 'icons' with 'cart' %}
+              {% endif %}
+              <span>
+                {%- if selected_variant == null -%}
+                  {{ 'products.product.unavailable' | t }}
+                {%- elsif selected_variant.available == false or quantity_rule_soldout -%}
+                  {{ 'products.product.sold_out' | t }}
+                {%- else -%}
+                  {{ 'products.product.add_to_cart' | t }}
+                {%- endif -%}
+              </span>
+              <p class="pre-order-button">Pre order</p>
+            </div>
+
+            {%- if main_price == true -%}
+              <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                {%- render 'price',
+                  product: product,
+                  use_variant: true,
+                  show_badges: false,
+                  price_class: 'price--large'
+                -%}
+              </div>
+            {%- else -%}
+              <div id="sticky-price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
+                {%- render 'price',
+                  product: product,
+                  use_variant: true,
+                  show_badges: false,
+                  price_class: 'price--large'
+                -%}
+              </div>
+            {%- endif -%}
+
+            {%- render 'loading-spinner' -%}
+          </button>
+
+          {%- if show_dynamic_checkout -%}
+            {{ form | payment_button }}
+          {%- endif -%}
+        </div>
+      {%- endform -%}
+    </product-form>
+  {%- else -%}
+    <div class="product-form">
+      <div class="product-form__buttons form">
+        <button
+          type="submit"
+          name="add"
+          class="product-form__submit button button--full-width button--primary"
+          disabled
+        >
+          {{ 'products.product.sold_out' | t }}
+        </button>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if show_pickup_availability -%}
+    {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
+    {%- assign pick_up_availabilities = selected_variant.store_availabilities | where: 'pick_up_enabled', true -%}
+    <pickup-availability
+      class="product__pickup-availabilities quick-add-hidden"
+      {% if selected_variant.available and pick_up_availabilities.size > 0 %}
+        available
+      {% endif %}
+      data-root-url="{{ routes.root_url }}"
+      data-variant-id="{{ selected_variant.id }}"
+      data-has-only-default-variant="{{ product.has_only_default_variant }}"
+      data-product-page-color-scheme="gradient color-{{ section.settings.color_scheme }}"
+    >
+      <template>
+        <pickup-availability-preview class="pickup-availability-preview">
+          {% render 'icon-unavailable' %}
+          <div class="pickup-availability-info">
+            <p class="caption-large">{{ 'products.product.pickup_availability.unavailable' | t }}</p>
+            <button class="pickup-availability-button link link--text underlined-link">
+              {{ 'products.product.pickup_availability.refresh' | t }}
+            </button>
+          </div>
+        </pickup-availability-preview>
+      </template>
+    </pickup-availability>
+    <script src="{{ 'pickup-availability.js' | asset_url }}" defer="defer"></script>
+  {%- endif -%}
+</div>

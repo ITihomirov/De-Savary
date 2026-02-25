@@ -1,0 +1,178 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "hero_section_VVmrQi": {
+      "type": "hero-section",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "image": "shopify://shop_images/pop-up-store.png",
+        "image_mobile": "shopify://shop_images/pop-up-store.png"
+      }
+    },
+    "italic_text_NpUJya": {
+      "type": "italic-text",
+      "disabled": true,
+      "custom_css": [],
+      "settings": {
+        "richtext": "<p>23 Motcomb Street <br/>London SW1X 8LB</p>",
+        "text": "Launching mid/late November we're opening our doors for the first time in the heart of Belgravia. Our new space promises an inviting atmosphere and exceptional service to experience de Savary London in person."
+      }
+    },
+    "image_with_text_qGJWkx": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_kUXRxL": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "<em>Opening Hours</em>",
+            "heading_size": "h2"
+          }
+        },
+        "text_QnxAij": {
+          "type": "text",
+          "disabled": true,
+          "settings": {
+            "text": "<h6><br/>Monday 10:30am - 6:30pm<br/>Tuesday 10:30am - 6:30pm<br/>Wednesday 10:30am - 6:30pm<br/>Thursday 10:30am - 6:30pm<br/>Friday 10:30am - 6:30pm<br/>Saturday 10:30am - 6:30pm<br/>Sunday 12am - 6:00pm</h6>",
+            "text_style": "body"
+          }
+        }
+      },
+      "block_order": [
+        "heading_kUXRxL",
+        "text_QnxAij"
+      ],
+      "disabled": true,
+      "settings": {
+        "image": "shopify://shop_images/pop-up-map.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "middle",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "faq_section_YYVcTH": {
+      "type": "faq-section",
+      "blocks": {
+        "item_hN8Fcp": {
+          "type": "item",
+          "settings": {
+            "title": "Do you have a store phone number?",
+            "content": "<p>Yes, please ring 07425110246 and a member of our sales team can help you with store enquiries. </p>",
+            "left_title": "The de Savary London store",
+            "space_bottom": 23,
+            "space_bottom_mobile": 30
+          }
+        },
+        "item_3FQiJY": {
+          "type": "item",
+          "settings": {
+            "title": "Do you have stock available to buy?",
+            "content": "<p>Yes, we have all sizes of our latest and greatest styles, subject to availability. </p>",
+            "left_title": "",
+            "space_bottom": 23,
+            "space_bottom_mobile": 30
+          }
+        },
+        "item_BcACjf": {
+          "type": "item",
+          "settings": {
+            "title": "Can I return an online order in store?",
+            "content": "<p>We are not able to accept returns of online purchases in store.</p>",
+            "left_title": "",
+            "space_bottom": 23,
+            "space_bottom_mobile": 30
+          }
+        },
+        "item_qttUJe": {
+          "type": "item",
+          "settings": {
+            "title": "I still have another question!",
+            "content": "<p>Our customer service team will be happy to help answer any further questions at info@desavarylondon.com.</p>",
+            "left_title": "",
+            "space_bottom": 23,
+            "space_bottom_mobile": 30
+          }
+        }
+      },
+      "block_order": [
+        "item_hN8Fcp",
+        "item_3FQiJY",
+        "item_BcACjf",
+        "item_qttUJe"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "subtitle": ""
+      }
+    },
+    "newsletter_azEiBc": {
+      "type": "newsletter",
+      "blocks": {
+        "heading_PLhG48": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Subscribe to our emails",
+            "heading_size": "h1"
+          }
+        },
+        "paragraph_tnMcNq": {
+          "type": "paragraph",
+          "settings": {
+            "text": "<h5>Subscribe to hear first about our opening launch.</h5>"
+          }
+        },
+        "email_form_pVnRGL": {
+          "type": "email_form",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "heading_PLhG48",
+        "paragraph_tnMcNq",
+        "email_form_pVnRGL"
+      ],
+      "disabled": true,
+      "settings": {
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    }
+  },
+  "order": [
+    "main",
+    "hero_section_VVmrQi",
+    "italic_text_NpUJya",
+    "image_with_text_qGJWkx",
+    "faq_section_YYVcTH",
+    "newsletter_azEiBc"
+  ]
+}

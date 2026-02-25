@@ -1,0 +1,26 @@
+<div class="policy-page">
+  <div class="policy-page-wrapper">
+    <div class="policy-page-wrapper-text">
+        {{ section.settings.richtext }}
+    </div>
+    {{ page.content }}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Policy page",
+  "settings":[
+    {
+        "type": "richtext",
+        "id": "richtext",
+        "label": "Content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Policy page"
+    }
+  ]
+}
+{% endschema %}

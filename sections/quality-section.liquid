@@ -1,0 +1,63 @@
+{% if product.metafields.custom.qualty_data != blank %}
+    {{ 'quality-section.css' | asset_url | stylesheet_tag }}
+    <div class="quality-section" data-aos="fade-up">
+        <h2 class="quality-section-title">{{ section.settings.title }}</h2>
+        <div class="quality-section-wrapper">
+            {% for block in section.blocks %}
+                {% assign quality = block.settings %}
+                <div class="quality-item">
+                    <div class="quality-item-image-wrapper">
+                        {{ quality.image | image_url: width: 1000 | image_tag: class: 'quality-item-image' }}
+                    </div>
+                    <div class="quality-item-content-wrapper">
+                        <span class="quality-item-title">{{ quality.title }}</span>
+                        <div class="quality-item-content">{{ quality.content }}</div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+{% schema %}
+    {
+      "name": "Quality section",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Quality item",
+          "limit": 3,
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "image",
+              "label": "Image"
+            },
+            {
+              "type": "text",
+              "id": "title",
+              "label": "Title"
+            },
+            {
+              "type": "richtext",
+              "id": "content",
+              "label": "Content"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "Quality section"
+        }
+      ]
+    }
+    {% endschema %}
+    

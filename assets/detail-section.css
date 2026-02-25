@@ -1,0 +1,133 @@
+.detail-section__wrapper {
+  display: flex;
+  gap: 204px;
+  align-items: flex-start;
+}
+
+.detail-section{
+  max-width: 1400px;
+  width: 100%;
+  padding-right: 20px;
+  padding-left: 20px;
+  margin: 0 auto;
+}
+
+.detail-section__content {
+  display: flex;
+  flex-direction: column;
+  gap: 48px;
+  max-width: 716px;
+  width: 100%;
+}
+
+.detail-section__title {
+  color: #221f1c;
+  font-size: clamp(30px,4vw,45px);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  text-transform: uppercase;
+}
+
+.detail-section__text{
+    color:  #221F1C;
+    font-size: 16px;
+    font-style: normal;
+    font-weight: 400;
+    line-height: 162.5%; 
+    display: block;
+    padding-right: 50px;
+}
+
+.detail-section__button{
+    color:  #221F1C;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%; 
+    padding-bottom: 8px;
+    position: relative;
+    width: fit-content;
+}
+
+.detail-section__button::after{
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    height: 0.5px;
+    width: 100%;
+    transition: all .3s ease;
+    background: #221F1C;
+}
+
+.detail-section__button:hover::after{
+    width: 50%;
+}
+
+.detail-section__logo-item-image{
+  width: auto;
+  object-fit: contain;
+}
+
+.detail-section__logo-item{
+  display: flex;
+}
+
+.detail-section__logo-wrapper, .detail-section__logo-wrapper-items{
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.detail-section__logo-title{
+  color: #221F1C;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+@media(max-width: 1200px){
+  .detail-section__wrapper{
+    gap: 100px;
+  }
+}
+
+@media(max-width: 992px){
+  .detail-section{
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .detail-section__content {
+    max-width: 500px;
+  }
+
+  .detail-section__wrapper{
+    gap: 59px;
+  }
+}
+
+@media(max-width: 768px){
+  .detail-section__wrapper{
+    flex-direction: column;
+  }
+
+  .detail-section__text{
+    padding-right: 0;
+  }
+
+  .detail-section__content {
+    gap: 32px;
+  }
+
+  .detail-section__logo-wrapper-items{
+    flex-direction: row;
+    flex-wrap: wrap;
+    row-gap: 35px;
+    column-gap: 40px;
+  }
+}

@@ -1,0 +1,106 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-article",
+      "blocks": {
+        "text_dw3TtH": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Formerly known as Jane & Tash, meet our newly launch elevated look and name, de Savary London. Whilst our essence remains the same, this rebranding marks an exciting chapter in our ongoing story.</p><p>This year we've been working behind the scenes to curate not only a new brand image but our strongest collection launch to date.</p>",
+            "space_top": 50,
+            "space_bottom": 50,
+            "space_top_mobile": 50,
+            "space_bottom_mobile": 50
+          }
+        },
+        "image_tUJiU3": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design.png"
+          }
+        },
+        "text_6GE4cz": {
+          "type": "text",
+          "settings": {
+            "text": "<p><em>\"My Jane & Tash journey started in 2015 and we have had many amazing years, each year growing bigger and bigger..<br/><br/>..I have learnt so much over the last 9 years, the highs and lows, and so I am really excited to share with you that we are rebranding to de Savary London. This is a natural evolution of the brand as we are embarking on this new chapter where we eleavte the aesthetic and vision of the brand to reach new heights.”<br/><br/>- Tash de Savary</em></p>",
+            "space_top": 100,
+            "space_bottom": 100,
+            "space_top_mobile": 64,
+            "space_bottom_mobile": 50
+          }
+        },
+        "image_YhAYmf": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Untitled_design_3.png"
+          }
+        },
+        "two_images_c3bTxD": {
+          "type": "two_images",
+          "disabled": true,
+          "settings": {
+            "title": "The Autumn Collection: A Blend of Classic and Contemporary",
+            "tiktok": "",
+            "image": "shopify://shop_images/Untitled_design_1.png",
+            "text": "<p>Introducing the Autumn Collection, This collection is more than just a seasonal lineup; it’s a refined blend of classic designs and fresh innovations. We’ve thoughtfully revisited our existing pieces, enhancing them with subtle updates that elevate. Expect to find improved fits, richer textures, and details that speak to our ongoing commitment to craftsmanship. Alongside these enhancements, we’ve introduced new styles that are sure to become staples in your autumn wardrobe.</p>"
+          }
+        },
+        "video_KKbnbn": {
+          "type": "video",
+          "settings": {
+            "video": "shopify://files/videos/01 De Savery - AW24  - 15 sec  - 16x9.mp4"
+          }
+        },
+        "text_9yyYmr": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Introducing the Autumn Collection, This collection is more than just a seasonal lineup; it’s a refined blend of classic designs and fresh innovations. We’ve thoughtfully revisited our existing pieces, enhancing them with subtle updates that elevate. Expect to find improved fits, richer textures, and details that speak to our ongoing commitment to craftsmanship. Alongside these enhancements, we’ve introduced new styles that are sure to become staples in your autumn wardrobe.</p>",
+            "space_top": 50,
+            "space_bottom": 50,
+            "space_top_mobile": 50,
+            "space_bottom_mobile": 50
+          }
+        },
+        "many_products_AC6mke": {
+          "type": "many-products",
+          "settings": {
+            "grid_products_title": "Shop the Edit"
+          }
+        }
+      },
+      "block_order": [
+        "text_dw3TtH",
+        "image_tUJiU3",
+        "text_6GE4cz",
+        "image_YhAYmf",
+        "two_images_c3bTxD",
+        "video_KKbnbn",
+        "text_9yyYmr",
+        "many_products_AC6mke"
+      ],
+      "settings": {}
+    },
+    "article_nav_aHTA4M": {
+      "type": "article-nav",
+      "disabled": true,
+      "settings": {
+        "title": "MORE FROM DE SAVARY",
+        "url": "shopify://blogs/the-edit",
+        "text": "VIEW ALL"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "article_nav_aHTA4M"
+  ]
+}

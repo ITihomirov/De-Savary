@@ -1,0 +1,123 @@
+{% schema %}
+{
+  "name": "Featured Logos",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "As Featured In"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo1",
+      "label": "Logo 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo2",
+      "label": "Logo 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo3",
+      "label": "Logo 3"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo4",
+      "label": "Logo 4"
+    },
+    {
+      "type": "url",
+      "id": "view_more_link",
+      "label": "View More Button Link"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Logos",
+      "category": "Custom"
+    }
+  ]
+}
+{% endschema %}
+
+<section class="featured-logos-section">
+  <h2>{{ section.settings.heading }}</h2>
+  <div class="logos">
+    {% assign logos = 'logo1,logo2,logo3,logo4' | split: ',' %}
+    {% for logo in logos %}
+      {% assign logo_url = section.settings[logo] %}
+      {% if logo_url %}
+        <img src="{{ logo_url | img_url: '400x' }}" alt="Logo" width="200" height="auto">
+      {% endif %}
+    {% endfor %}
+  </div>
+
+  <!-- View More Link (Styled Like Title) -->
+  <div class="view-more-container">
+    <a href="{{ section.settings.view_more_link | default: '#' }}" class="view-more-link">View More</a>
+  </div>
+</section>
+
+<style>
+  .featured-logos-section {
+    text-align: center;
+    padding: 40px 0 80px; /* Increased bottom padding */
+  }
+
+  .featured-logos-section h2 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    font-weight: bold;
+    font-family: inherit;
+  }
+
+  .featured-logos-section .logos {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    max-width: 80%;
+    margin: 0 auto;
+    flex-wrap: wrap;
+    overflow: hidden;
+  }
+
+  .featured-logos-section .logos img {
+    width: 200px;
+    height: auto;
+    padding: 10px;
+    max-width: 100%;
+  }
+
+  .view-more-container {
+    margin-top: 10px;
+  }
+
+  .view-more-link {
+    font-size: 14px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: black;
+    text-decoration: none;
+    font-family: inherit;
+    transition: color 0.2s ease-in-out;
+  }
+
+  .view-more-link:hover {
+    color: grey;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .featured-logos-section .logos {
+      justify-content: space-between;
+    }
+
+    .featured-logos-section .logos img {
+      width: 45%;
+    }
+  }
+</style>

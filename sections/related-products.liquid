@@ -1,0 +1,100 @@
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'section-related-products.css' | asset_url | stylesheet_tag }}
+
+<div class="related-products-section" data-aos="fade-up">
+  <product-recommendations
+    class="related-products"
+    data-url="{{ routes.product_recommendations_url }}?limit=5"
+    data-section-id="{{ section.id }}"
+    data-product-id="{{ product.id }}"
+  >
+    {% if recommendations.performed and recommendations.products_count > 0 %}
+      <h2 class="main-related-products__heading">
+        {{ section.settings.heading }}
+      </h2>
+      <div  class="recommended-swiper swiper">
+        <div class="swiper-wrapper">
+          {% for recommendation in recommendations.products %}
+            {%- comment %}<locksmith:3dcd>{% endcomment -%}
+              {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: recommendation, subject_parent: recommendations, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+            {%- comment %}</locksmith:3dcd>{% endcomment -%}
+            <div class="swiper-slide">
+              {% render 'main-product-card', item: recommendation, show_tag: true, show_price: true %}
+            </div>
+        {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+ 
+  </product-recommendations>
+  <div class="main-related-border">
+    </div>
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const swiperRecommendedCollection = () => {
+      const swiperRecommended = document.querySelector('.recommended-swiper');
+
+      if (swiperRecommended) {
+        new Swiper(swiperRecommended, {
+          slidesPerView: 1.5,
+          spaceBetween: 0,
+          breakpoints: {
+            1200: {
+              slidesPerView: 5,
+            },
+            992: {
+              slidesPerView: 4.3,
+            },
+            768: {
+              slidesPerView: 3.3,
+            },
+            500: {
+              slidesPerView: 2.3,
+            },
+          },
+        });
+      }
+    };
+
+    swiperRecommendedCollection();
+
+    document.addEventListener('shopify:section:load', swiperRecommendedCollection);
+
+    const targetNode = document.querySelector('.related-products-section');
+    const config = { childList: true, subtree: true };
+
+    const callback = function(mutationsList, observer) {
+      for(const mutation of mutationsList) {
+        if (mutation.type === 'childList') {
+          const swiperRecommended = document.querySelector('.recommended-swiper');
+          if (swiperRecommended) {
+            swiperRecommendedCollection();
+            observer.disconnect(); 
+          }
+        }
+      }
+    };
+
+    const observer = new MutationObserver(callback);
+    observer.observe(targetNode, config);
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.related-products.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "default": "t:sections.related-products.settings.paragraph__1.default",
+      "label": "t:sections.related-products.settings.heading.label"
+    }
+  ]
+}
+{% endschema %}

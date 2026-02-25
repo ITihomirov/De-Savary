@@ -1,0 +1,74 @@
+{{ 'stockists.css' | asset_url | stylesheet_tag }}
+
+<div class="stockists">
+  <h1 class="stockists-title">
+    {{ section.settings.title }}
+  </h1>
+  <p class="stockists-subtitle">
+    {{ section.settings.subtitle }}
+  </p>
+  <div class="stockists-wrapper">
+    {% for block in section.blocks %}
+      <div class="stockists-item">
+        <div class="stockists-item-image-wrapper">
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 700 | image_tag: class: 'stockists-item-image' }}
+          {% endif %}
+        </div>
+        <div class="stockists-item-info">
+          <span class="stockists-item-title">{{ block.settings.title }}</span>
+          <div class="stockists-item-richtext">
+            {{ block.settings.richtext }}
+          </div>
+        </div>
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Stockists",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+  
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "Address"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Stockists"
+    }
+  ]
+}
+{% endschema %}

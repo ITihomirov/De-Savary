@@ -1,0 +1,238 @@
+{% if template == 'page.as-seen-on1' or template == 'page.press-features' %}
+<section class="as-seen-on">
+  <!-- Section Title -->
+<h2>{{ section.settings.title }}</h2>
+
+  <!-- Body Text -->
+  <div class="body-copy">
+    {{ section.settings.body_text }}
+  </div>
+
+  <!-- Image Gallery -->
+  <div class="image-gallery">
+    {% for block in section.blocks %}
+      {% if block.settings.image != blank %}
+        <div class="image-item">
+          <!-- Image and Clickable Link -->
+          <div class="image-container">
+            <a href="{{ block.settings.link }}" target="_blank">
+              <img src="{{ block.settings.image | img_url: 'master' }}" alt="Featured Image">
+            </a>
+            {% if block.settings.product_link != blank %}
+              {% assign product = all_products[block.settings.product_link] %}
+              {% if product %}
+                <div class="product-bar">
+                  <p class="product-title">{{ product.title }}</p>
+                  <a href="{{ product.url }}" class="shop-now">SHOP NOW</a>
+                </div>
+              {% endif %}
+            {% endif %}
+          </div>
+
+          <!-- Custom Text Link Below Image -->
+          {% if block.settings.custom_text != blank and block.settings.custom_text_link != blank %}
+            <p class="custom-text">
+              <a href="{{ block.settings.custom_text_link }}" target="_blank">{{ block.settings.custom_text }}</a>
+            </p>
+          {% endif %}
+        </div>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
+{% endif %}
+
+<style>
+  .as-seen-on {
+    text-align: center;
+    padding: 40px 0;
+  }
+
+  .as-seen-on h2 {
+    font-size: 36px;
+    font-weight: normal;
+    text-transform: normal;
+  }
+
+  .body-copy {
+    font-size: 18px;
+    margin-bottom: 20px;
+  }
+
+  .image-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1200px;
+    margin: auto;
+  }
+
+  .image-item {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .image-container {
+    position: relative;
+    width: 100%;
+    display: block;
+    overflow: hidden; /* Ensures product info doesn’t spill outside */
+  }
+
+  /* Image stays still (no zoom, no movement) */
+  .image-container img {
+    width: 100%;
+    height: auto;
+    border-radius: 0 !important;
+    display: block;
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .image-container:hover img {
+    transform: none !important;
+  }
+
+  /* Product Bar is now fully contained inside the image */
+  .product-bar {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    text-align: center;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    overflow: hidden; /* Prevents overflow */
+    box-sizing: border-box; /* Ensures it stays inside */
+  }
+
+  /* Ensure product info appears only when hovering over the image */
+  .image-container:hover .product-bar {
+    opacity: 1;
+  }
+
+  .product-bar p {
+    font-size: 14px;
+    margin: 0;
+    font-weight: normal;
+  }
+
+  .shop-now {
+    font-size: 12px;
+    color: white;
+    background-color: #000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+  }
+
+  .shop-now:hover {
+    background-color: #444;
+  }
+
+  /* Custom text link is separate and below the image */
+  .custom-text {
+    text-align: center;
+    margin-top: 10px;
+  }
+
+  .custom-text a {
+    font-size: 14px;
+    color: black;
+    text-decoration: none;
+  }
+
+  .custom-text a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    .image-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .image-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "As Seen On",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "AS SEEN ON"
+    },
+    {
+      "type": "richtext",
+      "id": "body_text",
+      "label": "Body Text",
+      "default": "<p>How our style muses are wearing de Savary London this season.</p>"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "Image with Link",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Upload Image"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "External Link"
+        },
+        {
+          "type": "product",
+          "id": "product_link",
+          "label": "Select a Product for Preview"
+        },
+        {
+          "type": "text",
+          "id": "custom_text",
+          "label": "Custom Text Link"
+        },
+        {
+          "type": "url",
+          "id": "custom_text_link",
+          "label": "Custom Text Link URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "As Seen On",
+      "category": "Custom Sections",
+      "blocks": [
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        },
+        {
+          "type": "image"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

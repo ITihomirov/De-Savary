@@ -1,0 +1,94 @@
+{{ 'our-mission.css' | asset_url | stylesheet_tag }}
+
+<div class="our-mission" data-aos="fade-up">
+  <div class="our-mission-wrapper">
+    <div class="our-mission-main-left">
+      <div class="our-mission-left">
+        <h1 class="our-mission-title">{{ section.settings.title }}</h1>
+        <p class="our-mission-subtitle">{{ section.settings.subtitle }}</p>
+      </div>
+      <div class="our-mission-left-main">
+        <div class="our-mission-desctiption">
+          {{ section.settings.description }}
+        </div>
+
+        <div class="our-mission-images desktop parallax-container">
+          {{ section.settings.image | image_url: width: 500 | image_tag: class: 'our-mission-icon' }}
+        </div>
+      </div>
+    </div>
+    <div class="our-mission-main-right">
+      {{-
+        section.settings.video
+        | video_tag: class: 'our-mission-main-image', playsinline: true, muted: true, loop: true, autoplay: true
+      -}}
+      <div class="our-mission-images mobile">
+        {{ section.settings.image | image_url: width: 500 | image_tag: class: 'our-mission-icon' }}
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<script>
+  document.addEventListener('scroll', function() {
+    const wrapper = document.querySelector('.our-mission-left-main');
+    const items = document.querySelectorAll('.our-mission-icon');
+    const slowScrollItem = items[0];
+    const fastScrollItem = items[1]; 
+
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const wrapperTop = wrapperRect.top + scrollTop;
+
+    const middleOfWindow = scrollTop + windowHeight / 3;
+    const slowScrollSpeed = 0.25; 
+    const fastScrollSpeed = 0.5; 
+
+    const slowTransformValue = Math.max((wrapperTop - middleOfWindow) * slowScrollSpeed, 0);
+    const fastTransformValue = Math.max((wrapperTop - middleOfWindow) * fastScrollSpeed, 0);
+
+    slowScrollItem.style.transform = `translateY(${slowTransformValue}px)`;
+    fastScrollItem.style.transform = `translateY(${fastTransformValue}px)`;
+  });
+</script>
+
+
+{% schema %}
+{
+  "name": "Our mission",
+  "settings": [
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "richtext",
+      "id": "description",
+      "label": "content"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Our mission"
+    }
+  ]
+}
+{% endschema %}

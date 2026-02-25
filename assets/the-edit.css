@@ -1,0 +1,161 @@
+.the-edit-wrapper {
+  /* max-width: 1400px; */
+  width: 100%;
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+.the-edit-wrapper-bg {
+  padding-top: 163px;
+  background: #f2efe7;
+}
+
+.the-edit-title {
+  margin-bottom: -100px;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.the-edit-title-image {
+  height: 181px;
+  width: auto;
+  object-fit: contain;
+}
+
+.the-edit-grid {
+  display: flex;
+  gap: 135px;
+  align-items: flex-end;
+}
+
+.the-edit-grid-title {
+  color: #221f1c;
+  font-size: clamp(24px, 4vw, 30px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 30px;
+}
+
+.the-edit-wrapper-content {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+  padding-bottom: 28px;
+  width: 45%;
+
+  @media (max-width:768px) {
+    padding-bottom: 32px;
+  }
+}
+
+.the-edit-grid-text {
+  color: #221f1c;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 162.5%;
+}
+
+.the-edit-grid-button {
+  color: #221f1c;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  text-transform: uppercase;
+  width: fit-content;
+  position: relative;
+  padding-bottom: 8px;
+}
+
+.the-edit-grid-button::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 100%;
+  bottom: 0;
+  transform: translateX(-50%);
+  height: 1px;
+  background: #221f1c;
+  transition: all 0.3s ease;
+}
+
+.the-edit-grid-button:hover::after {
+  width: 50%;
+}
+
+.the-edit-image {
+  width: 50%;
+  height: 453px;
+  object-fit: cover;
+  max-width: 100%;
+}
+
+@media (max-width: 1250px) {
+  .the-edit-grid {
+    gap: 50px;
+  }
+
+  .the-edit-title {
+    margin-bottom: -50px;
+  }
+
+  .the-edit-title-image {
+    height: 150px;
+  }
+
+  .the-edit-wrapper-content {
+    width: 47%;
+  }
+}
+
+@media (max-width: 992px) {
+  .the-edit-wrapper-bg {
+    padding-top: 110px;
+  }
+
+  .the-edit-image {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 358 / 235;
+    object-fit: contain;
+  }
+
+  .the-edit-grid {
+    flex-direction: column-reverse;
+    gap: 32px;
+  }
+
+  .the-edit-wrapper-content {
+    width: 100%;
+  }
+
+  .the-edit-title {
+    margin-bottom: 62px;
+  }
+
+  /* .the-edit-grid {
+    padding-right: 16px;
+    padding-left: 16px;
+  } */
+  .the-edit-wrapper {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .the-edit-title-image {
+    margin-left: -12px;
+    width: 105.5%;
+    max-width: 105.5%;
+    height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .the-edit-wrapper-content {
+    gap: 26px;
+    padding-inline: 16px;
+  }
+}

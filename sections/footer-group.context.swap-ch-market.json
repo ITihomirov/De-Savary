@@ -1,0 +1,34 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "footer-group.json",
+  "context": {
+    "market": "swap-ch-market"
+  },
+  "sections": {
+    "main_footer_cL3NdJ": {
+      "settings": {},
+      "blocks": {
+        "grid_item_qxTd8b": {
+          "settings": {
+            "title": "Worldwide Shipping",
+            "subtitle": "Dispatched with express delivery"
+          }
+        },
+        "grid_item_8pKTQt": {
+          "settings": {
+            "title": "Returns, Simplified",
+            "subtitle": "Handled via our dedicated portal"
+          }
+        }
+      }
+    }
+  }
+}

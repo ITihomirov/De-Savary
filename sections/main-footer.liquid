@@ -1,0 +1,218 @@
+{{ 'main-footer.css' | asset_url | stylesheet_tag }}
+{{ 'footer-grid.css' | asset_url | stylesheet_tag }}
+
+<div class="main-footer-newsletter-popup">
+  <div class="main-footer-newsletter-popup-wrapper">
+    <div class="main-footer-newsletter-close">
+      {% render 'icons' with 'news-close' %}
+    </div>
+    <h3 class="main-footer-newsletter-title">
+      {{ section.settings.news_title | replace: 'SUBSCRIBE TO', 'SUBSCRIBE TO <br>' }}
+    </h3>
+      <p class="main-footer-newsletter-subtitle">
+        {{ section.settings.news_subtitle }}
+      </p>
+      {% form 'customer', class: 'newsletter-form' %}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        <div class="main-newsletter__form">
+          <div class="main-newsletter__form-input-wrapper">
+            {% render 'icons' with 'email' %}
+            <input
+              id="NewsletterForm--{{ section.id }}"
+              type="email"
+              name="contact[email]"
+              class="main-newsletter__form-input"
+              value="{{ form.email }}"
+              aria-required="true"
+              autocorrect="off"
+              autocapitalize="off"
+              autocomplete="email"
+              {% if form.errors %}
+                autofocus
+                aria-invalid="true"
+                aria-describedby="Newsletter-error--{{ section.id }}"
+              {% elsif form.posted_successfully? %}
+                aria-describedby="Newsletter-success--{{ section.id }}"
+              {% endif %}
+              placeholder="Enter your email address"
+              required
+            >
+          </div>
+          <button
+            type="submit"
+            class="main-newsletter-form__button"
+            name="commit"
+            id="Subscribe"
+          >
+            <span>submit</span>
+          </button>
+        </div>
+        {%- if form.errors -%}
+          <small
+            class="newsletter-form__message form__message newsletter-form__message--error"
+            id="Newsletter-error--{{ section.id }}"
+          >
+            {%- render 'icon-error' -%}
+            {{- form.errors.translated_fields.email | capitalize }}
+            {{ form.errors.messages.email -}}
+          </small>
+        {%- endif -%}
+        {%- if form.posted_successfully? -%}
+          <h3
+            class="newsletter-form__message newsletter-form__message--success form__message"
+            id="Newsletter-success--{{ section.id }}"
+            tabindex="-1"
+            autofocus
+          >
+            {% render 'icons' with 'checked' -%}
+            {{- 'newsletter.success' | t }}
+          </h3>
+        {%- endif -%}
+      {% endform %}
+  
+    <div class="main-footer-newsletter-note">
+      {{ section.settings.news_note }}
+    </div>
+  </div>
+</div>
+<div class="{% if template.name == 'collection' %} collection-hero-wrapper {% endif %}" data-aos="fade-up" data-aos-offset="200">
+  <div class="footer-grid"> 
+    {% for block in section.blocks %}
+      {% case block.type %}
+        {% when 'grid_item' %}
+          {% assign item = block.settings %}
+          <div class="footer-grid-item">
+            <span class="footer-grid-title">{{ item.title }}</span>
+            <p class="footer-grid-subtitle">{{ item.subtitle }}</p>
+          </div>
+      {% endcase %}
+    {% endfor %}
+  </div>
+  <div class="main-footer">
+    <div class="main-footer-wrapper">
+      <div class="main-footer-left-content">
+        {{ section.settings.logo | image_url: width: 400 | image_tag: class: 'main-footer-logo' }}
+        <button class="main-footer-newsletter-button">
+          {% render 'icons' with 'newsletter' %}
+          <span>Sign up to the newsletter</span>
+        </button>
+        <div class="main-footer-social">
+          {{ section.settings.social }}
+        </div>
+      </div>
+      <div class="footer-menu-list-wrap">
+        {% for block in section.blocks %}
+          {% case block.type %}
+          {% when 'list_menu' %}
+            <div class="footer-menu-list desktop">
+              <h3 class="footer-menu-list-title">{{ block.settings.title }}</h3>
+              <div class="footer-menu-list-wrapper">
+                {%- for link in block.settings.footer_menu.links -%}
+                  {%- comment %}<locksmith:197a>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: block.settings.footer_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:197a>{% endcomment -%}
+                  <a href="{{ link.url }}" class="footer-menu-list-link"
+                    ><span>{{ link.title }}</span></a
+                  >
+                {%- endfor -%}
+              </div>
+            </div>
+            <details class="footer-menu-list mobile" {% if forloop.index == 1 %} open {% endif %}>
+              <summary class="footer-menu-list-title">
+                <span>{{ block.settings.title }}</span>
+                {% render 'icons' with 'footer-plus' %}
+              </summary>
+              <div class="footer-menu-list-wrapper">
+                {%- for link in block.settings.footer_menu.links -%}
+                  {%- comment %}<locksmith:4488>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: block.settings.footer_menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:4488>{% endcomment -%}
+                  <a href="{{ link.url }}" class="footer-menu-list-link"
+                    ><span>{{ link.title }}</span>
+                  </a>
+                {%- endfor -%}
+              </div>
+            </details>
+          {% endcase %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Main footer",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "richtext",
+      "id": "social",
+      "label": "Social links"
+    },
+    {
+      "type": "header",
+      "content": "Newsletter content"
+    },
+    {
+      "type": "text",
+      "id": "news_title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "news_subtitle",
+      "label": "Subtitle"
+    },
+    {
+      "type": "richtext",
+      "id": "news_note",
+      "label": "Note"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "list_menu",
+      "name": "Menu list",
+      "limit": 3,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "link_list",
+          "id": "footer_menu",
+          "label": "Menu list"
+        }
+      ]
+    },
+    {
+      "type": "grid_item",
+      "name": "Text item",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Main footer"
+    }
+  ]
+}
+{% endschema %}

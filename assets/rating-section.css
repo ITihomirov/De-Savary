@@ -1,0 +1,125 @@
+.rating-section {
+  padding: 24px 20px 91px 20px;
+  max-width: 100%;
+  width: 100%;
+  background: #f2efe7;
+}
+
+.rating-section-video-wrapper {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  margin-bottom: 100px;
+}
+
+.rating-section-video {
+  height: 726px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.rating-section-button {
+  background: transparent;
+  border-radius: 90px;
+  border: 1px solid #fff;
+  padding: 14px 25px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  color: #fff;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  position: absolute;
+  left: 50px;
+  bottom: 50px;
+  transition: all 0.3s ease;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.rating-section-video.active{
+    cursor: pointer;
+}
+
+.rating-section-button.active{
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rating-section-button:hover {
+  background: #000;
+  border-color: #000;
+}
+
+.rating-section-title {
+  width: 100%;
+  color: #272727;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #000;
+  text-transform: uppercase;
+}
+
+.rating-section-content {
+  margin-top: 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 24px;
+}
+
+.rating-section-image {
+  height: 15px;
+  width: auto;
+  object-fit: contain;
+}
+
+.rating-section-text {
+  color: #272727;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 162.5%;
+  display: block;
+  max-width: 669px;
+}
+
+.rating-section-subtext {
+  color: #272727;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+}
+
+@media (max-width: 768px) {
+  .rating-section-video-wrapper {
+    margin-bottom: 70px;
+  }
+
+  .rating-section-video {
+    height: 637px;
+  }
+
+  .rating-section-button {
+    top: 50%;
+    left: 50%;
+    bottom: initial;
+    white-space: nowrap;
+    transform: translate(-50%, -50%);
+  }
+
+  .rating-section {
+    padding: 16px 16px 65px 16px;
+  }
+
+  .rating-section-content {
+    margin-top: 51px;
+  }
+}

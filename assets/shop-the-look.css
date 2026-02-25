@@ -1,0 +1,129 @@
+.shop-the-look-title {
+  color: #fff;
+  font-size: clamp(30px, 4vw, 45px);
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  margin-bottom: 30px;
+  text-transform: uppercase;
+}
+
+.shop-the-look {
+  width: 100%;
+  max-width: var(--container-width);
+}
+
+.shop-the-look-container {
+  max-width: 100%;
+  margin: 0 auto;
+  padding-right: 20px;
+  padding-left: 20px;
+}
+
+.shop-the-look-big-image-wrapper {
+  width: 46%;
+}
+
+.shop-the-look-main-content {
+  width: 54%;
+}
+
+.shop-the-look-products-wrapper .main-product-card-image-wrapper--featured {
+  background: #fff;
+}
+
+.shop-the-look-text-with-logo {
+  display: flex;
+  align-items: flex-start;
+  gap: 67px;
+  margin-bottom: 59px;
+}
+
+.shop-the-look-product-item{
+  width: 50%;
+}
+
+.shop-the-look-big-image {
+  object-fit: contain;
+  height: 100%;
+  width: 100%;
+  aspect-ratio: 570 / 784;
+}
+
+.shop-the-look-text {
+  color: #fff;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 162.5%;
+}
+
+.shop-the-look-logo-image {
+  width: 4.5vw;
+  height: auto;
+  object-fit: contain;
+}
+
+.shop-the-look-products-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 20px;
+}
+
+.shop-the-look-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 119px;
+}
+
+.shop-the-look-products-wrapper .main-product-title,
+.shop-the-look-products-wrapper .main-product-price {
+  color: #fff;
+}
+
+@media (max-width: 1200px) {
+  .shop-the-look-wrapper {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 992px) {
+  .shop-the-look-big-image-wrapper {
+    width: 100%;
+    aspect-ratio: 570 / 784;
+  }
+
+  .shop-the-look-main-content {
+    width: 100%;
+  }
+
+  .shop-the-look-wrapper {
+    flex-direction: column;
+    gap: 100px;
+  }
+
+  .shop-the-look-title {
+    margin-bottom: 15px;
+  }
+
+  .shop-the-look-container {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+
+  .shop-the-look-text-with-logo {
+    gap: 44px;
+    margin-bottom: 48px;
+  }
+
+  .shop-the-look-products-wrapper {
+    gap: 16px;
+  }
+}
+
+@media(max-width: 768px){
+  .shop-the-look-logo-image{
+    width: 48px;
+  }
+}

@@ -1,0 +1,69 @@
+<div class="get-in-touch">
+  <div class="get-in-touch-wrapper">
+    <h1 class="get-in-touch-title">
+      {{ section.settings.title }}
+    </h1>
+    <span class="get-in-touch-subtitle">
+      {{ section.settings.subtitle }}
+    </span>
+    <p class="get-in-touch-text">
+      {{ section.settings.text }}
+    </p>
+    <div class="get-in-touch-menu">
+      {% for block in section.blocks %}
+        <a href="{{ block.settings.url }}" class="get-in-touch-item">
+          {{ block.settings.text }}
+        </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Get in touch",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "GET IN TOUCH"
+    },
+    {
+      "type": "text",
+      "id": "subtitle",
+      "label": "Subtitle",
+      "default": "Contact De Savary London"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "Have any questions or concerns? Please contact us by filling in the form below and a member of our team will be in touch ASAP."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "url",
+          "id": "url",
+          "label": "URL"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Get in touch"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,99 @@
+.quality-section-title {
+  display: block;
+  margin-bottom: 24px;
+  color: #272727;
+  font-size: clamp(24px,4vw,30px);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  padding: 0 20px;
+}
+
+.quality-section {
+  padding: 0 0 100px 0;
+  width: 100%;
+  max-width: 100%;
+}
+
+.quality-section-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.quality-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.quality-item-image {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  aspect-ratio: 467 / 662;
+}
+
+.quality-item-image-wrapper {
+  aspect-ratio: 467 / 662;
+  overflow: hidden;
+  display: flex;
+}
+
+.quality-item-title {
+  color: #221f1c;
+  font-family: "EB Garamond";
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 116.667%;
+  margin-top: 29px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+.quality-item-content-wrapper{
+    padding: 0 20px;
+}
+
+.quality-item-content {
+  color: #272727;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 166.667%;
+  display: block;
+  max-width: 325px;
+}
+
+@media(max-width: 992px){
+    .quality-item-content-wrapper{
+        padding: 0;
+    }
+
+    .quality-section{
+        padding: 0 16px 63px 16px;
+    }
+
+    .quality-section-wrapper{
+        grid-template-columns: repeat(1, 1fr);
+        gap: 24px;
+    }
+
+    .quality-item-content{
+        max-width: 100%;
+    }
+
+    .quality-section-title{
+        padding: 0;
+    }
+
+    .quality-item-title{
+        margin-top: 20px;
+        margin-bottom: 8px;
+    }
+}
+
+@media(max-width: 768px){
+  .quality-section-title{
+    max-width: 281px;
+  }
+}

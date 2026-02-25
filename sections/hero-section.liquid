@@ -1,0 +1,124 @@
+{{ 'hero-section.css' | asset_url | stylesheet_tag }}
+{% if section.settings.image_mobile == blank %}
+  <style>
+    @media(max-width: 768px){
+      .hero-section-image-desktop{
+        display: block !important; 
+      }
+    }
+  </style>
+  {% else %}
+  <style>
+    .hero-section-image-mobile{
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section-image-desktop{
+        display: none !important;
+      }
+      
+      .hero-section-image-mobile{
+        display: block !important;
+      }
+    }
+  </style>
+{% endif %}
+{% if section.settings.video_mobile == blank %}
+  <style>
+    @media(max-width: 768px){
+      .hero-section-video-desktop {
+        display: block !important; 
+      }
+    }
+  </style>
+  {% else %}
+  <style>
+    .hero-section-video-mobile {
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      .hero-section-video-desktop {
+        display: none !important;
+      }
+      
+      .hero-section-video-mobile {
+        display: block !important;
+      }
+    }
+  </style>
+{% endif %}
+<div class="hero-section">
+  <div class="hero-section__wrapper">
+    {% if section.settings.video != blank %}
+      <video-media autoplay>
+        {{-
+          section.settings.video
+          | video_tag: class: 'hero-section-video hero-section-video-desktop', playsinline: true, muted: true, loop: true, autoplay: true
+        -}}
+      </video-media>
+      {% if section.settings.video_mobile != blank %}
+        <video-media autoplay>
+          {{-
+            section.settings.video_mobile
+            | video_tag: class: 'hero-section-video hero-section-video-mobile', playsinline: true, muted: true, loop: true, autoplay: true
+          -}}
+        </video-media>
+      {% endif %}
+    
+    {% else %}
+      {{ section.settings.image | image_url: width: 2000 | image_tag: class: 'hero-section-image hero-section-image-desktop' }}
+      {% if section.settings.image_mobile != blank %}
+        {{ section.settings.image_mobile | image_url: width: 2000 | image_tag: class: 'hero-section-image hero-section-image-mobile' }}
+      {% endif %}
+      
+    {% endif %}
+
+    <div class="hero-container">
+      <h1 class="hero-section-title">
+        {{ section.settings.title }}
+      </h1>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Hero",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "BRAND STATEMENT ACROSS TWO LINES"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "video",
+      "id": "video_mobile",
+      "label": "Video (mobile)"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Image"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Image (mobile)"
+    }
+    
+  ],
+  "presets": [
+    {
+      "name": "Hero"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,738 @@
+{{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
+{{ 'rating-section.css' | asset_url | stylesheet_tag }}
+
+<article class="article-template">
+  {%- if article.image -%}
+    <div class="article-main-image--featured-image">
+      <div class="article-main-image-wrapper">
+        {% if article.image != blank %}
+          {{ article.image | image_url: width: 2200 | image_tag: class: 'article-main-image' }}
+        {% endif %}
+        {% if article.metafields.custom.mobile_image.value != blank %}
+          {{
+            article.metafields.custom.mobile_image.value
+            | image_url: width: 800
+            | image_tag: class: 'article-main-image article-main-image--mobile'
+          }}
+        {% endif %}
+        <div class="article-main-container">
+          <h1 class="article-main-title">
+            {% if article.metafields.custom.title != blank %}
+              {{ article.metafields.custom.title | metafield_tag }}
+            {% else %}
+              {{ article.title }}
+            {% endif %}
+          </h1>
+          <p class="article-main-info">
+            {{ article.metafields.custom.author }}
+          </p>
+          <div class="article-main__excerpt-with-share">
+            <div class="article-main-excerpt">{{ article.excerpt }}</div>
+            <div class="article-main-share-wrapper ">
+              {% assign share_url = page.url | prepend: shop.url %}
+              <p class="article-main-share-text">Share</p>
+              <div class="article-main-share-icons">
+                <a
+                  href="{% render 'share-link', host: 'facebook', title: article.title, url: share_url %}"
+                  class="share-buttons__item"
+                >
+                  {%- render 'icons' with 'facebook' -%}
+                </a>
+                <a
+                  href="{% render 'share-link', host: 'twitter', title: article.title, url: share_url %}"
+                  class="share-buttons__item"
+                >
+                  {%- render 'icons' with 'twitter' -%}
+                </a>
+                <a
+                  href="mailto:?subject={{ article.title }}&body={{ share_url }}"
+                  class="share-buttons__item"
+                >
+                  {%- render 'icons' with 'share-email' -%}
+                </a>
+
+                <button class="share-buttons__item-script copyUrlButton">
+                  {%- render 'icons' with 'share-link' -%}
+                </button>
+              </div>
+              <div class="copyMessage copy-message">Copied!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {%- endif -%}
+  <div class="article-main-content">
+    <div class="">
+      {%- for block in section.blocks -%}
+        {%- case block.type -%}
+          {%- when 'content' -%}
+            <div class="article-main-content-richtext">
+              <div class=" article-main-content-wrapper">
+                {{ article.content }}
+              </div>
+            </div>
+          {%- when 'text' -%}
+            <div class="article-main-content-richtext article-main-content-richtext--{{ forloop.index }}" id="">
+              <div class="article-main-content-wrapper article-main-content-wrapper--text">
+                {{ block.settings.text }}
+              </div>
+
+              <style>
+                .article-main-content-richtext--{{ forloop.index }} p em{
+                  margin: {{ block.settings.space_top }}px 0 {{ block.settings.space_bottom }}px;
+                  @media (max-width:768px) {
+                    margin: {{ block.settings.space_top_mobile }}px 0 {{ block.settings.space_bottom_mobile }}px;
+                  }
+                }
+              </style>
+            </div>
+          {% when 'share' %}
+            <div class="article-main-content-richtext">
+              <div class="article-main-content-wrapper">
+                <div class="article-main-share-wrapper article-main-share-wrapper--block">
+                  {% assign share_url = page.url | prepend: shop.url %}
+                  <p class="article-main-share-text">Share</p>
+                  <div class="article-main-share-icons">
+                    <a
+                      href="{% render 'share-link', host: 'facebook', title: article.title, url: share_url %}"
+                      class="share-buttons__item"
+                    >
+                      {%- render 'icons' with 'facebook' -%}
+                    </a>
+                    <a
+                      href="{% render 'share-link', host: 'twitter', title: article.title, url: share_url %}"
+                      class="share-buttons__item"
+                    >
+                      {%- render 'icons' with 'twitter' -%}
+                    </a>
+                    <a
+                      href="mailto:?subject={{ article.title }}&body={{ share_url }}"
+                      class="share-buttons__item"
+                    >
+                      {%- render 'icons' with 'share-email' -%}
+                    </a>
+                    <button class="share-buttons__item-script copyUrlButton">
+                      {%- render 'icons' with 'share-link' -%}
+                    </button>
+                  </div>
+                  <div class="copy-message copyMessage">Copied!</div>
+                </div>
+              </div>
+            </div>
+          {%- when 'two_images' -%}
+            <div class="article-main-content-two-images article-main-content-richtext">
+              <div class="article-main-content-wrapper">
+                <h2 class="article-main-content-two-images-title">{{ block.settings.title }}</h2>
+                <div class="article-main-content-two-images-wrapper">
+                  {% if block.settings.tiktok != blank %}
+                    {{ block.settings.tiktok }}
+                    <style>
+                      .css-vptvdy.e1b4x27k1 {
+                        max-width: 100% !important;
+                      }
+                    </style>
+                    {% comment %} <script async src="https://www.tiktok.com/embed.js"></script> {% endcomment %}
+                  {% endif %}
+                  {% if block.settings.image != blank %}
+                    {{ block.settings.image | image_url: width: 800 | image_tag: class: 'article-main-content-image' }}
+                  {% endif %}
+                </div>
+                <div class="article-main-content-two-images-richtext">
+                  {{ block.settings.text }}
+                </div>
+              </div>
+            </div>
+          {%- when 'video' -%}
+            <div class="article-main-content-video">
+              {% if block.settings.video != blank %}
+                <div class="rating-section-video-wrapper">
+                  {{-
+                    block.settings.video
+                    | video_tag:
+                      class: 'rating-section-video',
+                      playsinline: true,
+                      muted: true,
+                      loop: true,
+                      autoplay: false,
+                      poster: block.settings.preview_image
+                  -}}
+                  <button class="rating-section-button">
+                    {% render 'icons' with 'play' %}
+                    <span>Play video</span>
+                  </button>
+                </div>
+              {% endif %}
+            </div>
+
+            <script>
+              document.addEventListener('DOMContentLoaded', function () {
+                const video = document.querySelector('.rating-section-video');
+                const button = document.querySelector('.rating-section-button');
+
+                button.addEventListener('click', function () {
+                  if (video.paused) {
+                    video.play();
+                    button.classList.add('active');
+                    video.classList.add('active');
+                  }
+                });
+
+                video.addEventListener('click', function () {
+                  if (!video.paused) {
+                    video.pause();
+                    button.classList.remove('active');
+                    video.classList.remove('active');
+                  }
+                });
+              });
+            </script>
+          {%- when 'image' -%}
+            <div class="article-main-content-img-section article-main-content-richtext">
+              <div class="article-main-content-img-wrapper article-main-content-wrapper">
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 800 | image_tag: class: 'article-main-content-img' }}
+                {% endif %}
+              </div>
+            </div>
+          {% when 'products' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products">
+              <div class="article-main-content-wrapper article-main-content-wrapper--products">
+                {% for object in article.metafields.custom.featured_products.value limit: 2 %}
+                  {%- comment %}<locksmith:81fe>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: object, subject_parent: article.metafields.custom.featured_products, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:81fe>{% endcomment -%}
+                  {% render 'main-product-card', item: object, show_tag: true, show_price: true %}
+                {% endfor %}
+              </div>
+            </div>
+          {% when 'many-products' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products">
+              <h3 class="article-main-content-richtext--many-products-text">
+                {{ block.settings.grid_products_title }}
+              </h3>
+              <div class="article-main-content-wrapper article-main-content-wrapper--many-products">
+                {% for subject in article.metafields.custom.grid_products.value limit: 9 %}
+                  {%- comment %}<locksmith:c465>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: subject, subject_parent: article.metafields.custom.grid_products, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:c465>{% endcomment -%}
+                  {% render 'main-product-card', item: subject, show_tag: true, show_price: true %}
+                {% endfor %}
+              </div>
+            </div>
+          {% when 'four-products' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products">
+              <h3 class="article-main-content-richtext--four-products-text">
+                {{ block.settings.four_products_title }}
+              </h3>
+              <div class="article-main-content-wrapper article-main-content-wrapper--many-products article-main-content-wrapper--four-products">
+                {% for subject in article.metafields.custom.four_products.value limit: 4 %}
+                  {%- comment %}<locksmith:952a>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: subject, subject_parent: article.metafields.custom.four_products, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:952a>{% endcomment -%}
+                  {% render 'main-product-card', item: subject, show_tag: true, show_price: true %}
+                {% endfor %}
+              </div>
+            </div>
+          {% when 'flex-products-first' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products-flex article-main-content-richtext--{{ forloop.index }}">
+              <div
+                class="article-main-content-image--four-products-wrapper"
+              >
+                {{ block.settings.instagram }}
+
+                {% comment %}
+                  {{
+                    block.settings.image_flex
+                    | image_url: width: 450
+                    | image_tag: class: 'article-main-content-image article-main-content-image--four-products'
+                  }}
+                {% endcomment %}
+              </div>
+              <div
+                style="flex: 1;"
+              >
+                <div class="article-main-content-richtext--flex-four-products-text">
+                  {{ block.settings.flex_products_title }}
+                </div>
+                <div class="article-main-content-wrapper  article-main-content-wrapper--flex-products">
+                  {% for subject in article.metafields.custom.flex_products_four.value limit: 6 %}
+                    {%- comment %}<locksmith:03cc>{% endcomment -%}
+                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: subject, subject_parent: article.metafields.custom.flex_products_four, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                    {%- comment %}</locksmith:03cc>{% endcomment -%}
+                    {% render 'main-product-card', item: subject, show_tag: true, show_price: true %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          {% when 'flex-products-second' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products-flex article-main-content-richtext--{{ forloop.index }}">
+              <div
+                class="
+                                  article-main-content-image--four-products-wrapper
+                  article-main-content-image--six-products-wrapper {% if block.settings.switch_mobile %}
+                    article-main-content-image__content-{{ forloop.index }}
+                  {% endif %}
+                  {% if block.settings.switch %}
+                  article-main-content-image__content--desktop-{{ forloop.index }}
+                  {% endif %}
+                "
+              >
+                {{ block.settings.instagram }}
+                {% comment %}
+                  {{
+                    block.settings.image_flex
+                    | image_url: width: 450
+                    | image_tag: class: 'article-main-content-image article-main-content-image--six-products'
+                  }}
+                {% endcomment %}
+              </div>
+              <div
+                class="
+
+                  {% if block.settings.switch__mobile %}
+                    article-main-content-richtext__content-{{ forloop.index }}
+                  {% endif %}
+                  {% if block.settings.switch %}
+                    article-main-content-richtext__content--desktop-{{ forloop.index }}
+                  {% endif %}
+                "
+                style="flex: 1;"
+              >
+                <div class="article-main-content-richtext--flex-six-products-text">
+                  {{ block.settings.flex_products_title }}
+                </div>
+                <div class="article-main-content-wrapper  article-main-content-wrapper--flex-products">
+                  {% for subject in article.metafields.custom.flex_products_six.value limit: 6 %}
+                    {%- comment %}<locksmith:66dd>{% endcomment -%}
+                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: subject, subject_parent: article.metafields.custom.flex_products_six, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                    {%- comment %}</locksmith:66dd>{% endcomment -%}
+                    {% render 'main-product-card', item: subject, show_tag: true, show_price: true %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+          {% when 'flex-products-third' %}
+            <div class="article-main-content-richtext article-main-content-richtext--products-flex article-main-content-richtext--{{ forloop.index }}">
+              <div
+                class="article-main-content-image--four-products-wrapper"
+              >
+                {{ block.settings.instagram }}
+
+                {% comment %}
+                  {{
+                    block.settings.image_flex
+                    | image_url: width: 450
+                    | image_tag: class: 'article-main-content-image article-main-content-image--four-products'
+                  }}
+                {% endcomment %}
+              </div>
+              <div
+                class=""
+                style="flex: 1;"
+              >
+                <div class="article-main-content-richtext--flex-four-products-text">
+                  {{ block.settings.flex_products_title }}
+                </div>
+                <div class="article-main-content-wrapper  article-main-content-wrapper--flex-products">
+                  {% for subject in article.metafields.custom.flex_products_third.value limit: 6 %}
+                    {%- comment %}<locksmith:2470>{% endcomment -%}
+                      {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: subject, subject_parent: article.metafields.custom.flex_products_third, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                    {%- comment %}</locksmith:2470>{% endcomment -%}
+                    {% render 'main-product-card', item: subject, show_tag: true, show_price: true %}
+                  {% endfor %}
+                </div>
+              </div>
+            </div>
+        {%- endcase -%}
+        <style>
+                              .article-main-content-richtext--products-flex.article-main-content-richtext--{{ forloop.index }}{
+                                margin-bottom: {{ block.settings.space_bottom }}px;
+                                @media (max-width:768px) {
+                                  margin-bottom: {{ block.settings.space_bottom_mobile }}px;
+                                }
+                              }
+                              {% if block.settings.switch %}
+                                @media (min-width:769px) {
+                                .article-main-content-richtext--products-flex.article-main-content-richtext--{{ forloop.index }}{
+                                  flex-direction: row-reverse;
+                                     }
+          }
+                            {% endif %}
+
+                            {% if block.settings.switch_mobile %}
+                              @media (max-width:768px) {
+                                .article-main-content-richtext--products-flex.article-main-content-richtext--{{ forloop.index }}{
+                                  flex-direction: column-reverse;
+          }
+                              }
+                                
+                            {% endif %}
+
+                              /* @media (max-width:768px) {
+                                .article-main-content-image__content-{{ forloop.index }}{
+                                order: 0;
+                              }
+                              .article-main-content-richtext__content-{{ forloop.index }}{
+                                order: 1;
+                              }
+                                }
+
+                              @media (min-width:769px) {
+                                .article-main-content-image__content--desktop-{{ forloop.index }}{
+                                  order: 1;
+                                }
+                                .article-main-content-richtext__content--desktop-{{ forloop.index }}{
+                                  order: 0;
+                                } 
+                    }*/
+        </style>
+      {%- endfor -%}
+    </div>
+  </div>
+</article>
+
+<script type="application/ld+json">
+  {{ article | structured_data }}
+</script>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const copyUrlButtons = document.querySelectorAll('.copyUrlButton');
+    const copyMessages = document.querySelectorAll('.copyMessage');
+
+    copyUrlButtons.forEach((button, index) => {
+      button.addEventListener('click', function () {
+        const url = window.location.href;
+        const tempInput = document.createElement('input');
+
+        document.body.appendChild(tempInput);
+        tempInput.value = url;
+        tempInput.select();
+        tempInput.setSelectionRange(0, 99999);
+
+        try {
+          document.execCommand('copy');
+          showCopyMessage(copyMessages[index]);
+        } catch (err) {
+          console.error('Error', err);
+        }
+
+        document.body.removeChild(tempInput);
+      });
+    });
+
+    function showCopyMessage(copyMessage) {
+      copyMessage.classList.add('show');
+      setTimeout(function () {
+        copyMessage.classList.remove('show');
+      }, 2000);
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-article.name",
+  "tag": "section",
+  "class": "section",
+  "blocks": [
+    {
+      "type": "content",
+      "name": "t:sections.main-article.blocks.content.name",
+      "limit": 1
+    },
+    {
+      "type": "share",
+      "name": "Share",
+      "limit": 1
+    },
+    {
+      "type": "products",
+      "name": "Featured products",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product2",
+          "label": "Product 2"
+        }
+      ]
+    },
+    {
+      "type": "many-products",
+      "name": "Grid products",
+      "settings": [
+        {
+          "type": "text",
+          "id": "grid_products_title",
+          "label": "Title"
+        }
+      ]
+    },
+    {
+      "type": "flex-products-first",
+      "name": "Flex products first",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "flex_products_title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "type": "checkbox",
+          "id": "switch",
+          "label": "Switch side",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "switch_mobile",
+          "label": "Switch side for mobile",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "space_bottom",
+          "label": "Space bottom",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "space_bottom_mobile",
+          "label": "Space bottom mobile",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 100
+        }
+      ]
+    },
+    {
+      "type": "flex-products-second",
+      "name": "Flex products second",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "flex_products_title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "type": "checkbox",
+          "id": "switch",
+          "label": "Switch side",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "switch_mobile",
+          "label": "Switch side for mobile",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "space_bottom",
+          "label": "Space bottom",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "space_bottom_mobile",
+          "label": "Space bottom mobile",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 100
+        }
+      ]
+    },
+    {
+      "type": "flex-products-third",
+      "name": "Flex products third",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "flex_products_title",
+          "label": "Title"
+        },
+        {
+          "type": "html",
+          "id": "instagram",
+          "label": "Instagram"
+        },
+        {
+          "type": "checkbox",
+          "id": "switch",
+          "label": "Switch side",
+          "default": true
+        },
+        {
+          "type": "checkbox",
+          "id": "switch_mobile",
+          "label": "Switch side for mobile",
+          "default": true
+        },
+        {
+          "type": "range",
+          "id": "space_bottom",
+          "label": "Space bottom",
+          "default": 100,
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "space_bottom_mobile",
+          "label": "Space bottom mobile",
+          "min": 0,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 100
+        }
+      ]
+    },
+    {
+      "type": "four-products",
+      "name": "Four products",
+      "settings": [
+        {
+          "type": "text",
+          "id": "four_products_title",
+          "label": "Title"
+        }
+      ]
+    },
+    {
+      "type": "image",
+      "name": "Image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        }
+      ]
+    },
+    {
+      "type": "two_images",
+      "name": "Two images",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "What advice would you give to women starting their own business?"
+        },
+        {
+          "type": "html",
+          "id": "tiktok",
+          "label": "Tiktok"
+        },
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        }
+      ]
+    },
+    {
+      "type": "video",
+      "name": "Video",
+      "settings": [
+        {
+          "type": "video",
+          "id": "video",
+          "label": "Video"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "name": "Text",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "Text"
+        },
+        {
+          "type": "header",
+          "content": "If block have border"
+        },
+        {
+          "type": "range",
+          "id": "space_top",
+          "label": "Space top",
+          "min": 50,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "space_bottom",
+          "label": "Space bottom",
+          "min": 50,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "space_top_mobile",
+          "label": "Space top mobile",
+          "min": 30,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 50
+        },
+        {
+          "type": "range",
+          "id": "space_bottom_mobile",
+          "label": "Space bottom mobile",
+          "min": 30,
+          "max": 100,
+          "step": 2,
+          "unit": "px",
+          "default": 50
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

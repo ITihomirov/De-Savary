@@ -1,0 +1,137 @@
+{% comment %}
+  Renders a megamenu for the header.
+
+  Usage:
+  {% render 'header-mega-menu' %}
+{% endcomment %}
+
+<nav class="header__inline-menu">
+  <ul class="list-menu list-menu--inline main-menu-desktop" role="list">
+    {%- comment %}<locksmith:03ef>{% endcomment -%}
+      {%- assign locksmith_535f_forloop__size = 0 %}{%- for link in section.settings.menu.links -%}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_535f_forloop__size = locksmith_535f_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_535f_forloop__index = nil -%}
+    {%- comment %}</locksmith:03ef>{% endcomment -%}
+    {%- for link in section.settings.menu.links -%}
+      {%- comment %}<locksmith:84b3>{% endcomment -%}
+        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: link, subject_parent: section.settings.menu, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_535f_forloop__index == nil %}{% assign locksmith_535f_forloop__index = 1 %}{% assign locksmith_535f_forloop__index0 = 0 %}{% else %}{% assign locksmith_535f_forloop__index = locksmith_535f_forloop__index | plus: 1 %}{% assign locksmith_535f_forloop__index0 = locksmith_535f_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_535f_forloop__index == 1 %}{% assign locksmith_535f_forloop__first = true %}{% else %}{% assign locksmith_535f_forloop__first = false %}{% endif %}{% if locksmith_535f_forloop__index == locksmith_535f_forloop__size %}{% assign locksmith_535f_forloop__last = true %}{% else %}{% assign locksmith_535f_forloop__last = false %}{% endif %}{% assign locksmith_535f_forloop__rindex = locksmith_535f_forloop__size | minus: locksmith_535f_forloop__index | minus: 1 %}{% assign locksmith_535f_forloop__rindex0 = locksmith_535f_forloop__size | minus: locksmith_535f_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+      {%- comment %}</locksmith:84b3>{% endcomment -%}
+      <li>
+        {%- if link.links != blank -%}
+          <header-menu>
+            <details id="Details-HeaderMenu-{{ locksmith_535f_forloop__index }}" class="mega-menu">
+              <summary
+                id="HeaderMenu-{{ link.handle }}"
+                class="header__menu-item list-menu__item header__menu-item-link"
+              >
+                <span>
+                  {{- link.title | escape -}}
+                </span>
+              </summary>
+              <div
+                id="MegaMenu-Content-{{ locksmith_535f_forloop__index }}"
+                class="mega-menu__content motion-reduce global-settings-popup"
+                tabindex="-1"
+              >
+                <div class="mega-menu__list-grid page-container">
+                  <ul
+                    class="mega-menu__list {% if link.levels == 1 %} mega-menu__list--condensed{% endif %}"
+                    role="list"
+                  >
+                    {%- for childlink in link.links -%}
+                      {%- comment %}<locksmith:696e>{% endcomment -%}
+                        {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: childlink, subject_parent: link, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                      {%- comment %}</locksmith:696e>{% endcomment -%}
+                      <li>
+                        <a id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}"  href="{{ childlink.url }}" class="mega-menu__link mega-menu__link--level-2">
+                          <span>{{ childlink.title | escape }}</span>
+                        </a>
+                        {%- if childlink.links != blank -%}
+                          <ul class="list-unstyled" role="list">
+                            {%- for grandchildlink in childlink.links -%}
+                              {%- comment %}<locksmith:7b12>{% endcomment -%}
+                                {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: grandchildlink, subject_parent: childlink, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                              {%- comment %}</locksmith:7b12>{% endcomment -%}
+                              <li>
+                                {% assign grandchild_link = grandchildlink.title | downcase %}
+                                <a id="HeaderMenu-{{ link.handle }}-{{ childlink.handle }}-{{ grandchildlink.handle }}" href="{{ grandchildlink.url }}" class="mega-menu__link mega-menu__link--level-3 
+                                {% if grandchild_link == 'view all' %} mega-menu__link-view-all {% endif %} ">
+                                  <span>{{ grandchildlink.title | escape }}</span>
+                                </a>
+                              </li>
+                            {%- endfor -%}
+                          </ul>
+                        {%- endif -%}
+                      </li>
+                    {%- endfor -%}
+                  </ul>
+               
+                  <div class="mega-menu__list-recommended">
+                    <h3 class="mega-menu__list-recommended-title">
+                      FEATURED SELECTS
+                    </h3>
+                    <div class="mega-menu__list-recommended-wrapper">
+                      {% for block in section.blocks %}
+                        {% case block.type %}
+                        {% when 'item' %}
+                          <div class="mega-menu__list-recommended-item main-product-card">
+                            <a href="{{ block.settings.featured_product.url }}" class="main-product-card-image-wrapper main-product-card-image-wrapper-recommended 
+                            {% if block.settings.featured_product.media.size >= 2 and block.settings.featured_product.media[1].media_type == 'video' %}
+                            product-card-hover
+                            {% endif %}">
+                            {% if block.settings.featured_product.media.size >= 2 and block.settings.featured_product.media[1].media_type == 'video' %}
+                              {% assign counter = 0 %}
+                              {% for media in block.settings.featured_product.media %}
+                                {% assign counter = counter | plus: 1 %}
+                                {% if counter == 2 and block.settings.featured_product.media[1].media_type == 'video' %}
+                                  {{-
+                                    media
+                                    | video_tag:
+                                      controls: false,
+                                      autoplay: true,
+                                      playsinline: true,
+                                      muted: true,
+                                      loop: true,
+                                      preload: 'metadata',
+                                      class: 'main-product-image'
+                                  -}}
+                                {% endif %}
+                              {% endfor %}
+                              {% else %}
+                              {% if block.settings.featured_product.featured_image != blank %}
+                                {{
+                                  block.settings.featured_product.featured_image
+                                  | image_url: width: 600
+                                  | image_tag: class: 'main-product-image'
+                                }}
+                              {% else %}
+                                {{ 'image' | placeholder_svg_tag }}
+                              {% endif %}
+                            {% endif %}
+                         
+                          </a>
+
+                            <a href="{{ block.settings.featured_product.url }}" class="mega-menu__list-recommended-item-title main-product-title">
+                              <span>{{- block.settings.featured_product.title -}}</span>
+                            </a>
+                            <p class="mega-menu__list-recommended-item-price main-product-price">
+                              {{ block.settings.featured_product.price | money }}
+                            </p>
+                          </div>
+                      {% endcase %}
+                      {% endfor %}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </details>
+          </header-menu>
+        {%- else -%}
+          <a id="HeaderMenu-{{ link.handle }}"  href="{{ link.url }}" class="header__menu-item list-menu__item header__menu-item-link">
+            <span>
+              {{- link.title | escape -}}
+            </span>
+          </a>
+        {%- endif -%}
+      </li>
+    {%- endfor -%}
+  </ul>
+</nav>

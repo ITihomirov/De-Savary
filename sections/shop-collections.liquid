@@ -1,0 +1,221 @@
+{{ 'shop-collections.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .shop-collections--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+  @media (max-width: 768px) {
+   .shop-collections--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+
+<div class="shop-collections shop-collections--{{ section.id }}" data-aos="fade-up">
+  <div class="shop-collections-wrapper">
+    <div class="shop-collections-duo">
+      <h2 class="shop-collections-duo-main-title">
+        {{ section.settings.title }}
+      </h2>
+      <div class="shop-collections-duo-wrapper">
+        {%- comment %}<locksmith:6057>{% endcomment -%}
+          {%- assign locksmith_26fe_forloop__size = 0 %}{% for block in section.blocks %}{% capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == 'true' %}{% assign locksmith_26fe_forloop__size = locksmith_26fe_forloop__size | plus: 1 %}{% endif %}{% endfor %}{% assign locksmith_26fe_forloop__index = nil -%}
+        {%- comment %}</locksmith:6057>{% endcomment -%}
+        {% for block in section.blocks %}
+          {%- comment %}<locksmith:3e0a>{% endcomment -%}
+            {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: block.settings.collection, subject_parent: section, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% if locksmith_26fe_forloop__index == nil %}{% assign locksmith_26fe_forloop__index = 1 %}{% assign locksmith_26fe_forloop__index0 = 0 %}{% else %}{% assign locksmith_26fe_forloop__index = locksmith_26fe_forloop__index | plus: 1 %}{% assign locksmith_26fe_forloop__index0 = locksmith_26fe_forloop__index0 | plus: 1 %}{% endif %}{% if locksmith_26fe_forloop__index == 1 %}{% assign locksmith_26fe_forloop__first = true %}{% else %}{% assign locksmith_26fe_forloop__first = false %}{% endif %}{% if locksmith_26fe_forloop__index == locksmith_26fe_forloop__size %}{% assign locksmith_26fe_forloop__last = true %}{% else %}{% assign locksmith_26fe_forloop__last = false %}{% endif %}{% assign locksmith_26fe_forloop__rindex = locksmith_26fe_forloop__size | minus: locksmith_26fe_forloop__index | minus: 1 %}{% assign locksmith_26fe_forloop__rindex0 = locksmith_26fe_forloop__size | minus: locksmith_26fe_forloop__index0 | minus: 1 %}{% else %}{% continue %}{% endif -%}
+          {%- comment %}</locksmith:3e0a>{% endcomment -%}
+          {% assign collection_item = block.settings.collection %}
+          <div class="shop-collections-duo-item shop-collections-duo-item-{{ locksmith_26fe_forloop__index }} {% if locksmith_26fe_forloop__index == 1 %} slow-scroll {% endif %}">
+            <a href="{{ collection_item.url }}" class="shop-collections-duo-image-wrapper 
+            {% if collection_item.metafields.custom.video_hover.value != blank %}
+             {% comment %} shop-collections-video-hover  {% endcomment %}
+             shop-collections-overlay-hover
+            {% else %} shop-collections-overlay-hover {% endif %}">
+            {% if collection_item.metafields.custom.video_hover.value != blank %}
+              {{-
+                collection_item.metafields.custom.video_hover.value
+                | video_tag:
+                  controls: false,
+                  autoplay: true,
+                  playsinline: true,
+                  muted: true,
+                  loop: true,
+                  preload: 'metadata',
+                  class: 'shop-collections-duo-image'
+              -}}
+            {% else %}
+              {% if block.settings.image != blank %}
+                {% if block.settings.image != blank %}
+                  {{ block.settings.image | image_url: width: 700 | image_tag: class: 'shop-collections-duo-image' }}
+                {% endif %}
+              {% else %}
+                {% if collection_item.featured_image != blank %}
+                  {{
+                    collection_item.featured_image
+                    | image_url: width: 700
+                    | image_tag: class: 'shop-collections-duo-image'
+                  }}
+                {% endif %}
+              {% endif %}
+            {% endif %}
+            </a>
+            <a href="{{ collection_item.url }}" class="shop-collections-duo-title shop-collections-title">
+              <span> {{ collection_item.title }}</span>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div class="shop-collections-once">
+      <div class="shop-collections-once-bg">
+        {% assign collection_once = section.settings.collection1 %}
+        <a
+          href="{{ collection_once.url }}"
+          class="shop-collections-once-image-wrapper  {% if collection_once.metafields.custom.video_hover.value != blank %} shop-collections-video-hover {% else %} shop-collections-overlay-hover {% endif %}"
+        >
+          {% if section.settings.image != blank %}
+            {% if section.settings.image != blank %}
+              {{ section.settings.image | image_url: width: 700 | image_tag: class: 'shop-collections-once-image' }}
+            {% endif %}
+          {% else %}
+            {% if collection_once.featured_image != blank %}
+              {{
+                collection_once.featured_image
+                | image_url: width: 1000
+                | image_tag: class: 'shop-collections-once-image'
+              }}
+            {% endif %}
+          {% endif %}
+          {{-
+            collection_once.metafields.custom.video_hover.value
+            | video_tag:
+              controls: false,
+              autoplay: true,
+              playsinline: true,
+              muted: true,
+              loop: true,
+              preload: 'metadata',
+              class: 'shop-collections-video shop-collections-once-image shop-collections-video-once'
+          -}}
+        </a>
+
+        {% if section.settings.logo != blank %}
+          {{ section.settings.logo | image_url: width: 300 | image_tag: class: 'shop-collections-once-logo' }}
+        {% endif %}
+      </div>
+      <a href="{{ collection_once.url }}" class="shop-collections-once-title shop-collections-title">
+        <span>{{ collection_once.title }}</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+  document.addEventListener('scroll', function() {
+    const wrapper = document.querySelector('.shop-collections-duo-wrapper');
+    const items = document.querySelectorAll('.shop-collections-duo-item');
+    const slowScrollItem = items[0];
+    const fastScrollItem = items[1]; 
+
+    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+    const windowHeight = window.innerHeight;
+    const wrapperRect = wrapper.getBoundingClientRect();
+    const wrapperTop = wrapperRect.top + scrollTop;
+
+    const middleOfWindow = scrollTop + windowHeight / 3;
+    const slowScrollSpeed = 0.25; 
+    const fastScrollSpeed = 0.5; 
+
+    const slowTransformValue = Math.max((wrapperTop - middleOfWindow) * slowScrollSpeed, 0);
+    const fastTransformValue = Math.max((wrapperTop - middleOfWindow) * fastScrollSpeed, 0);
+
+    slowScrollItem.style.transform = `translateY(${slowTransformValue}px)`;
+    fastScrollItem.style.transform = `translateY(${fastTransformValue}px)`;
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Shop collections",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "collection",
+      "id": "collection1",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 150,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 154,
+      "min": 0,
+      "max": 156,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 100,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 120,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Featured collection",
+      "limit": 2,
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop collections"
+    }
+  ]
+}
+{% endschema %}

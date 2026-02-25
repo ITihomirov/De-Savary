@@ -1,0 +1,73 @@
+.italic-text {
+  padding: 100px 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.italic-text-wrapper {
+  display: flex;
+  gap: 224px;
+  align-items: flex-start;
+}
+
+.italic-text-richtext {
+  color: #221f1c;
+  font-family: "EB Garamond";
+  font-size: 30px;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 116.667%;
+  width: 351px;
+  min-width: 351px;
+}
+
+.italic-text-richtext p{
+    font-family: "EB Garamond" !important;
+}
+
+.italic-text-content {
+  color: #221f1c;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 166.667%;
+  display: block;
+  max-width: 785px;
+  width: 100%;
+}
+
+
+
+@media(max-width: 1200px){
+    .italic-text-wrapper{
+        gap: 100px;
+    }
+}
+
+@media (max-width: 992px) {
+  .italic-text-content {
+    font-size: 10px;
+    line-height: 180%;
+  }
+
+  .italic-text-wrapper{
+    gap: 50px;
+  }
+
+  .italic-text {
+    padding: 100px 16px;
+  }
+}
+
+@media (max-width: 768px) {
+    .italic-text-wrapper{
+      flex-direction: column;
+      gap: 21px;
+    }
+
+    .italic-text-richtext{
+        min-width: 100%;
+        width: 100%;
+    }
+  }
+  

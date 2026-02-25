@@ -1,0 +1,158 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "disabled": true,
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "hero_collection_1_cw7bB4": {
+      "type": "hero-collection-1",
+      "settings": {}
+    },
+    "hero_collection_2_HUV3tK": {
+      "type": "hero-collection-2",
+      "disabled": true,
+      "settings": {}
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 16,
+        "enable_filtering": true,
+        "filter_type": "vertical",
+        "enable_sorting": true
+      }
+    },
+    "shop_the_look_Tgr3MX": {
+      "type": "shop-the-look",
+      "blocks": {
+        "item_iEWiMR": {
+          "type": "item",
+          "settings": {
+            "product1": "black-white-aviator-jacket"
+          }
+        },
+        "item_z6Tp4j": {
+          "type": "item",
+          "settings": {
+            "product1": "black-croc-oversized-leather-jacket-2"
+          }
+        }
+      },
+      "block_order": [
+        "item_iEWiMR",
+        "item_z6Tp4j"
+      ],
+      "disabled": true,
+      "settings": {
+        "show_price_item": false,
+        "background": "#221f1c",
+        "title": "STYLING TIPS",
+        "big_image": "shopify://shop_images/shop-the-look3.png",
+        "text": "Layer with Knits: During colder months, layer your leather jacket over a cozy knit sweater. Opt for neutral tones or go bold with a vibrant colour. Pair with jeans and don’t forget those sunglasses to complete the look.  Opt for neutral tones or go bold with a vibrant colour. Pair with jeans and don’t forget those sunglasses.",
+        "logo_image": "shopify://shop_images/Artwork1.svg",
+        "padding_top": 92,
+        "padding_bottom": 30,
+        "padding_top_mobile": 92,
+        "padding_bottom_mobile": 90
+      }
+    },
+    "the_edit_6tfBGg": {
+      "type": "the-edit",
+      "disabled": true,
+      "settings": {
+        "blog": "news",
+        "title_image": "shopify://shop_images/Subtitle.png",
+        "title": "The Wedding Edit",
+        "text": "Wedding season is upon us. At Jane & Tash we're sharing our styling recommendations featuring our latest arrival, the Mongolian Coat. From a garden reception to a modern bridal look discover how we'd wear this wardrobe must-have.",
+        "button_text": "READ MORE",
+        "image": "shopify://shop_images/the-edit.png",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 90
+      }
+    },
+    "instafeed_m7CQBT": {
+      "type": "instafeed",
+      "blocks": {
+        "item_n9UaGY": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_igzx7X": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_jBcz4Y": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_VB3Jj6": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_rhCtMd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_n9UaGY",
+        "item_igzx7X",
+        "item_jBcz4Y",
+        "item_VB3Jj6",
+        "item_rhCtMd"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 0,
+        "padding_bottom": 0,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 0
+      }
+    },
+    "italic_text_HGrHzp": {
+      "type": "italic-text",
+      "settings": {
+        "richtext": "<p>About de Savary London</p>",
+        "text": "de Savary London is a luxury outerwear brand distinguished by its craftsmanship and timeless design. Each piece, made from the finest fabrics with impeccable attention to detail, captures a quiet elegance and artistry, elevating everyday style into something truly refined."
+      }
+    }
+  },
+  "order": [
+    "banner",
+    "hero_collection_1_cw7bB4",
+    "hero_collection_2_HUV3tK",
+    "product-grid",
+    "shop_the_look_Tgr3MX",
+    "the_edit_6tfBGg",
+    "instafeed_m7CQBT",
+    "italic_text_HGrHzp"
+  ]
+}

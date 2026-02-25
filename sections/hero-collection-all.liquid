@@ -1,0 +1,27 @@
+{{ 'hero-collection-second.css' | asset_url | stylesheet_tag }}
+
+<div class="hero-collection-all">
+  <h1 class="hero-collection-all-title">
+    {% if collection.metafields.custom.collection_title != blank %}
+      {{ collection.metafields.custom.collection_title }}
+    {% else %}
+      {{ collection.title }}
+    {% endif %}
+  </h1>
+  {% if collection.metafields.custom.subtitle != blank %}
+    <p class="hero-collection-all-subtitle">{{ collection.metafields.custom.subtitle }}</p>
+  {% endif %}
+</div>
+
+{% schema %}
+{
+  "name": "Collection hero main",
+  "class": "collection-hero-wrapper",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection hero main"
+    }
+  ]
+}
+{% endschema %}

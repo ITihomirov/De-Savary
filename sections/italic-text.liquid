@@ -1,0 +1,33 @@
+{{ 'italic-text.css' | asset_url | stylesheet_tag }}
+
+<div class="italic-text {% if template.name == 'collection' %} collection-hero-wrapper {% endif %}" data-aos="fade-up">
+  <div class="italic-text-wrapper">
+    <div class="italic-text-richtext">
+      {{ section.settings.richtext }}
+    </div>
+    <p class="italic-text-content">{{ section.settings.text }}</p>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Italic text",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "richtext",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Italic text"
+    }
+  ]
+}
+{% endschema %}

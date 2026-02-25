@@ -1,0 +1,82 @@
+.instafeed {
+  padding-right: 20px;
+  padding-left: 20px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.instafeed-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #221f1c;
+  margin-bottom: 22px;
+}
+
+.instafeed-header-title {
+  color: #221f1c;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  text-transform: uppercase;
+}
+
+.instafeed-button {
+  color: #221f1c;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  position: relative;
+  text-transform: uppercase;
+}
+
+.instafeed-button::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: #221f1c;
+  transition: all 0.3s ease;
+}
+
+.instafeed-button:hover::after {
+  width: 100%;
+}
+
+.instafeed-item-image{
+  aspect-ratio: 1/1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.instafeed-swiper .swiper-slide{
+  aspect-ratio: 1/1;
+  overflow: hidden;
+}
+
+@media (max-width: 768px) {
+  .instafeed-header-title {
+    line-height: 120%;
+  }
+
+  .instafeed-header {
+    flex-direction: column;
+    gap: 16px;
+    justify-content: flex-start;
+    margin-bottom: 30px;
+    padding-bottom: 11px;
+    align-items: flex-start;
+  }
+
+  .instafeed {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

@@ -1,0 +1,238 @@
+.our-mission {
+  padding: 100px 20px 80px 20px;
+  max-width: 100%;
+  width: 100%;
+  background: #221f1c;
+}
+
+.our-mission-title {
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(40px, 4vw, 45px);
+  line-height: 100%;
+  text-align: center;
+  letter-spacing: -0.4px;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-align: left;
+  margin-bottom: 17px;
+}
+
+.our-mission-subtitle {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: clamp(120%, 4vw, 150%);
+  letter-spacing: -0.4px;
+  color: #ffffff;
+}
+
+.our-mission-left {
+  margin-bottom: 68px;
+  margin-top: 130px;
+}
+
+.our-mission-left-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 132px;
+}
+
+.our-mission-desctiption {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 162%;
+  color: #ffffff;
+  width: 56%;
+}
+
+.our-mission-images {
+  width: 44%;
+  display: flex;
+}
+
+.our-mission-desctiption p:first-child {
+  margin-bottom: 24px;
+}
+
+.our-mission-wrapper {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+}
+
+.our-mission-images.mobile {
+  display: none;
+}
+
+.our-mission-icon {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 325 / 446;
+}
+
+.parallax-container {
+  position: relative;
+  height: auto; 
+}
+
+.our-mission-main-left {
+  width: 67%;
+}
+
+.our-mission-main-right {
+  width: 33%;
+}
+
+.our-mission-main-image {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 440 / 605;
+}
+
+.team-section {
+  padding: 80px 20px 100px 20px;
+  width: 100%;
+  max-width: 100%;
+  background: #221F1C;
+}
+
+.team-section-title {
+  font-style: normal;
+  font-weight: 600;
+  font-size: clamp(20px,4vw,30px);
+  line-height: 120%;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.team-section-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.team-section-name {
+  font-family: "EB Garamond";
+  font-style: italic;
+  font-weight: 500;
+  font-size: 30px;
+  line-height: 117%;
+  color: #ffffff;
+}
+
+.team-section-image {
+  aspect-ratio: 323 / 449;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  margin-bottom: 12px;
+}
+
+.team-section-subtitle {
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 167%;
+  color: #ffffff;
+}
+.team-section-links p {
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 167%;
+  color: #fff;
+}
+
+.team-section-links {
+  margin-top: 12px;
+}
+
+.team-section-links a {
+  color: #fff;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 167%;
+  text-decoration-line: underline;
+}
+
+.team-section-links a:hover {
+  text-decoration-line: none;
+}
+
+@media (max-width: 1200px) {
+  .our-mission-left-main {
+    gap: 50px;
+  }
+}
+
+@media (max-width: 992px) {
+  .team-section {
+    padding: 50px 0 100px 16px;
+  }
+
+  .team-section-links {
+    margin-top: 10px;
+  }
+
+  .team-section-name {
+    font-size: 18px;
+    line-height: 156%;
+  }
+
+  .team-section-title{
+    padding-right: 16px;
+  }
+
+  .our-mission-images.mobile {
+    display: flex;
+  }
+
+  .our-mission-images.desktop {
+    display: none;
+  }
+
+  .our-mission-images {
+    width: 74%;
+    margin-right: auto;
+  }
+
+  .our-mission-wrapper {
+    flex-direction: column;
+    gap: 32px;
+  }
+
+  .our-mission-main-left,
+  .our-mission-main-right {
+    width: 100%;
+  }
+
+  .our-mission-desctiption {
+    width: 100%;
+  }
+
+  .our-mission-main-image {
+    width: 80%;
+    margin-left: auto;
+  }
+
+  .our-mission-main-right {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+
+  .our-mission {
+    padding: 100px 16px 100px 16px;
+  }
+
+  .our-mission-left-main {
+    width: 100%;
+  }
+
+  .our-mission-left {
+    margin-top: 0;
+    margin-bottom: 50px;
+  }
+}

@@ -1,0 +1,45 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "parent": "footer-group.json",
+  "context": {
+    "market": "eu-sjh"
+  },
+  "sections": {
+    "main_footer_cL3NdJ": {
+      "settings": {},
+      "blocks": {
+        "grid_item_qxTd8b": {
+          "settings": {
+            "title": "Complimentary Shipping",
+            "subtitle": "Delivered with care, anywhere in the EU"
+          }
+        },
+        "grid_item_mahAKG": {
+          "settings": {
+            "title": "Returns, Simplified",
+            "subtitle": "Handled via our dedicated portal"
+          }
+        },
+        "grid_item_6wYXcN": {
+          "settings": {
+            "title": "Secure EU Payments"
+          }
+        },
+        "grid_item_8pKTQt": {
+          "settings": {
+            "title": "Duty & Tax-Free Shopping",
+            "subtitle": "Orders ship from within the EU"
+          }
+        }
+      }
+    }
+  }
+}

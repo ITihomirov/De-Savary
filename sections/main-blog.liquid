@@ -1,0 +1,183 @@
+{{ 'component-article-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+
+{%- paginate blog.articles by section.settings.articles_per_page -%}
+  <div class="main-blog">
+    {% if section.settings.show_filters %}
+      <div class="facets-popup-open facets-popup-open-mobile">
+        {% render 'icons' with 'filter' %}
+        <span>FILTERS</span>
+      </div>
+    {% endif %}
+    <div class="facets-header__wrapper">
+      <div class="facets-header   {% unless section.settings.show_filters %} facets-header-without-filters {% endunless %}">
+        <span class="count-collection-title count-collection-title-article"
+          >ALL ARTICLES
+          <p>({{ blog.articles_count }})</p>
+        </span>
+        {% if section.settings.show_filters %}
+          <div class="facets-popup-open hide-on-mobile">
+            <div class="facets-popup-open-item">
+              {% render 'icons' with 'filter' %}
+              <span>FILTERS</span>
+            </div>
+            <div class="facets-popup-open-item">
+              {% render 'icons' with 'sort' %}
+              <span>SORT</span>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+      {% if section.settings.show_filters %}
+        <div class="filter-popup">
+          <div class="filter-popup-wrapper">
+            {%- if blog.all_tags.size > 0 -%}
+              <div class="filter-with-title">
+                <div class="facets__summary">
+                  <span class="facets__summary-label">Tags</span>
+                </div>
+                <div class="facets__list--vertical">
+                  <div class="facets__label facet-checkbox"></div>
+                  <div class="facets__label facet-checkbox">
+                    <div class="facet-checkbox--box ">
+                      <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="18"
+                        height="19"
+                        viewBox="0 0 18 19"
+                        fill="none"
+                        aria-hidden="true"
+                        class="icon icon-checkmark  {% if current_tags == blank %}selected {% else %} hidden{% endif %}"
+                      >
+                        <line x1="0.646569" y1="17.4665" x2="17.4664" y2="0.64666" stroke="#fff"/>
+                        <line x1="17.4663" y1="18.1739" x2="0.646445" y2="1.35401" stroke="#fff"/>
+                      </svg>
+                    </div>
+                    <a href="{{ blog.url }}" class=" facet-checkbox__text-label">All</a>
+                  </div>
+                  {%- for tag in blog.all_tags -%}
+                    {%- if current_tags contains tag -%}
+                      <div class="facets__label facet-checkbox">
+                        <div class="facet-checkbox--box ">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="19"
+                            viewBox="0 0 18 19"
+                            fill="none"
+                            aria-hidden="true"
+                            class="icon icon-checkmark "
+                          >
+                            <line x1="0.646569" y1="17.4665" x2="17.4664" y2="0.64666" stroke="#fff"/>
+                            <line x1="17.4663" y1="18.1739" x2="0.646445" y2="1.35401" stroke="#fff"/>
+                          </svg>
+                        </div>
+                        <span class="facet-checkbox__text-label">{{- tag | link_to_remove_tag: tag -}}</span>
+                      </div>
+                    {%- else -%}
+                      <div class="facets__label facet-checkbox">
+                        <div class="facet-checkbox--box ">
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="18"
+                            height="19"
+                            viewBox="0 0 18 19"
+                            fill="none"
+                            aria-hidden="true"
+                            class="icon icon-checkmark hidden"
+                          >
+                            <line x1="0.646569" y1="17.4665" x2="17.4664" y2="0.64666" stroke="#fff"/>
+                            <line x1="17.4663" y1="18.1739" x2="0.646445" y2="1.35401" stroke="#fff"/>
+                          </svg>
+                        </div>
+                        <span class="facet-checkbox__text-label">{{- tag | link_to_tag: tag -}}</span>
+                      </div>
+                    {%- endif -%}
+                  {%- endfor -%}
+                </div>
+                <button class="facets-popup-close">Close FILTERS</button>
+              </div>
+            {%- endif -%}
+          </div>
+        </div>
+      {% endif %}
+    </div>
+  
+    <div class="blog-articles" id="product-grid">
+      {%- for article in blog.articles -%}
+        <div class="main-article-card" data-aos="fade-up">
+          <a href="{{ article.url }}" class="main-article-image-wrapper">
+            {% if article.image %}
+              {{ article.image | image_url: width: 1000 | image_tag: class: 'main-article-image' }}
+            {% else %}
+              {{ 'image' | placeholder_svg_tag: 'main-article-image' }}
+            {% endif %}
+          </a>
+          <div class="main-article-info">
+            <span class="main-article-title">{{ article.title }}</span>
+            <p class="main-article-card__excerpt">
+              {%- if article.excerpt.size > 0 -%}
+                {{ article.excerpt }}
+              {%- else -%}
+                {{ article.content | strip_html | truncatewords: 185 }}
+              {%- endif -%}
+            </p>
+            <a href="{{ article.url }}" class="main-article-show-more">Read more</a>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+
+    <div id="AjaxinatePagination">
+      {% if paginate.next %}
+        {% assign total_articles = blog.articles_count %}
+        {% assign articles_per_page = paginate.page_size %}
+        {% assign current_page = paginate.current_page %}
+        {% assign displayed_articles = current_page | times: articles_per_page %}
+        {% assign remaining_articles = total_articles | minus: displayed_articles %}
+        <a href="{{ paginate.next.url }}" class="show-more-collection"
+          ><span>Load More ({{ remaining_articles }})</span> {% render 'icons' with 'accordion-icon' %}
+        </a>
+      {% endif %}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+{{ 'ajaxinate.min.js' | asset_url | script_tag }}
+
+<script>
+  new Ajaxinate({
+    container: '#product-grid',
+    pagination: '#AjaxinatePagination',
+    loadingText: 'Loading more...',
+    method: 'click',
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-blog.name",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "articles_per_page",
+      "label": "Articles per page",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "default": 6
+    },
+    {
+      "type": "checkbox",
+      "id": "show_filters",
+      "label": "Show filters",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

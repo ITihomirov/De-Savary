@@ -1,0 +1,124 @@
+.video-title__video-wrapper {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    background: #000;
+}
+
+.video-title__image-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+}
+
+.video-title__image {
+    width: 100%;
+    height: 100%;
+    opacity: .6;
+    object-fit: cover;
+    object-position: top;
+    @media (max-width:768px) {
+        display: none;
+    }
+}
+
+.video-title__image--mobile {
+    display: none;
+
+    @media (max-width:768px) {
+        display: block;
+    }
+}
+
+.video-title__video {
+    height: 748px;
+    width: 100%;
+    object-fit: cover;
+    opacity: 0;
+}
+
+.video-title__video.active {
+    cursor: pointer;
+    opacity: 1;
+}
+
+.video-title__button {
+    background: transparent;
+    margin: auto;
+    border-radius: 90px;
+    border: 1px solid #fff;
+    padding: 16px 25px;
+    width: 100%;
+    max-width: 190px;
+    max-height: 52.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    color: #fff;
+    font-size: 14px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    z-index: 5;
+}
+
+.video-title__content-wrapper {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 100%;
+    max-width: 850px;
+    transform: translate(-50%, -50%);
+    z-index: 3;
+}
+
+.video-title__title {
+    color: var(--Pure-White, #FFF);
+    text-align: center;
+    font-family: "Termina Test";
+    font-size: 60px;
+    font-style: normal;
+    font-weight: 500;
+    line-height: 100%;
+    letter-spacing: -0.4px;
+    margin-bottom: 38px;
+
+    @media (max-width:992px) {
+        font-size: 40px;
+        margin-bottom: 20px;
+        padding-inline: 16px;
+    }
+}
+
+/* [data-aos^=fade][data-aos^=fade].aos-animate{
+    opacity: .6 !important;
+} */
+
+.video-title__image-wrapper.active {
+    opacity: 0;
+    pointer-events: none;
+}
+
+.video-title__button:hover {
+    background: #000;
+    border-color: #000;
+}
+
+@media (max-width: 768px) {
+
+    .video-title__video {
+        height: 694px;
+    }
+
+    .video-title__button {
+        bottom: initial;
+        white-space: nowrap;
+    }
+
+}

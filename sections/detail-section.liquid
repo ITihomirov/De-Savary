@@ -1,0 +1,162 @@
+{{ 'detail-section.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .detail-section--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+    @media (max-width: 768px) {
+    .detail-section--{{ section.id }} {
+          padding-top: {{ section.settings.padding_top_mobile }}px;
+          padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+      }
+    }
+</style>
+
+<div class="detail-section detail-section--{{ section.id }}" data-aos="fade-up">
+  <div class="detail-section__wrapper">
+    <div class="detail-section__content">
+      <h2 class="detail-section__title">{{ section.settings.title }}</h2>
+      <p class="detail-section__text">{{ section.settings.text }}</p>
+      <a href="{{ section.settings.button_url }}" class="detail-section__button">{{ section.settings.button_text }}</a>
+    </div>
+    <div class="detail-section__logo-wrapper">
+        <span class="detail-section__logo-title">{{ section.settings.logo_title }}</span>
+        <div class="detail-section__logo-wrapper-items">
+          {% for block in section.blocks %}
+            <style>
+                .detail-section__logo-item--{{ block.id }} .detail-section__logo-item-image, .detail-section__logo-item--{{ block.id }}{
+                    height: {{ block.settings.height }}px;
+                }
+                @media(max-width: 768px){
+                    .detail-section__logo-item--{{ block.id }} .detail-section__logo-item-image, .detail-section__logo-item--{{ block.id }}{
+                        height: {{ block.settings.height_mobile }}px;
+                    }
+                }
+            </style>
+            <div class="detail-section__logo-item detail-section__logo-item--{{ block.id }}">
+              {% if block.settings.logo_image != blank %}
+                {{ block.settings.logo_image | image_url: width: 300 | image_tag: class: 'detail-section__logo-item-image' }}
+              {% endif %}
+            </div>
+        {% endfor %}
+        </div>
+     
+    </div>
+  </div>
+</div>
+
+{% schema %}
+    {
+      "name": "Details section",
+      "settings": [
+        {
+            "type": "text",
+            "id": "title",
+            "label": "Title",
+            "default": "LUXURY IN EVERY DETAIL"
+        },
+        {
+            "type": "text",
+            "id": "text",
+            "label": "Text"
+        },
+        {
+            "type": "text",
+            "id": "button_text",
+            "label": "Button text"
+        },
+        {
+            "type": "url",
+            "id": "button_url",
+            "label": "Button URL"
+        },
+        {
+            "type": "text",
+            "id": "logo_title",
+            "label": "Title for logos",
+            "default": "AS SEEN IN"
+        },
+        {
+          "type": "range",
+          "id": "padding_top",
+          "label": "Padding top",
+          "default": 0,
+          "min": 0,
+          "max": 120,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom",
+          "label": "Padding bottom",
+          "default": 148,
+          "min": 0,
+          "max": 200,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_top_mobile",
+          "label": "Padding top mobile",
+          "default": 0,
+          "min": 0,
+          "max": 160,
+          "step": 2,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "padding_bottom_mobile",
+          "label": "Padding bottom mobile",
+          "default": 150,
+          "min": 0,
+          "max": 160,
+          "step": 2,
+          "unit": "px"
+        }
+      ],
+      "blocks": [
+        {
+          "type": "item",
+          "name": "Logo",
+          "settings": [
+            {
+              "type": "image_picker",
+              "id": "logo_image",
+              "label": "Logo"
+            },
+            {
+            "type": "range",
+            "id": "height",
+            "label": "Height logo",
+            "default": 20,
+            "min": 10,
+            "max": 30,
+            "step": 1,
+            "unit": "px"
+            },
+            {
+            "type": "range",
+            "id": "height_mobile",
+            "label": "Height logo (mobile)",
+            "default": 20,
+            "min": 10,
+            "max": 30,
+            "step": 1,
+            "unit": "px"
+            }
+          ]
+        }
+      ],
+      "presets": [
+        {
+          "name": "Details section"
+        }
+      ]
+    }
+    {% endschema %}
+    

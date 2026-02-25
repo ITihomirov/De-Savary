@@ -1,0 +1,108 @@
+{% if page.handle == 'press-features' or page.handle == 'as-seen-on' %}
+  <section class="as-seen-on-page">
+    <!-- Page Title -->
+    <h2>As Seen On</h2>
+
+    <!-- Body Copy -->
+    <div class="body-copy">
+      <p>{{ page.content }}</p>
+    </div>
+
+    <!-- Image Gallery -->
+    <div class="image-gallery">
+      {% assign images = 'image1,image2,image3,image4,image5,image6' | split: ',' %}
+      {% assign links = 'link1,link2,link3,link4,link5,link6' | split: ',' %}
+      {% for i in (0..5) %}
+        {% assign image_url = settings[images[i]] %}
+        {% assign link_url = settings[links[i]] %}
+        {% if image_url %}
+          <div class="image-item">
+            <a href="{{ link_url }}" target="_blank">
+              <img src="{{ image_url | img_url: '400x' }}" alt="As Seen On Image" class="image" />
+              <div class="preview-bar">
+                <p>Product Preview</p>
+              </div>
+            </a>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </section>
+{% endif %}
+
+<style>
+  /* Title Style */
+  .as-seen-on-page h2 {
+    text-align: center;
+    font-size: 32px;
+    text-transform: normal;
+    font-weight: bold;
+    margin-bottom: 20px;
+  }
+
+  /* Body Copy Style */
+  .body-copy p {
+    text-align: center;
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 40px;
+    padding-left: 5px;  /* Adds 5px padding to the left */
+    padding-right: 5px; /* Adds 5px padding to the right */
+  }
+
+  /* Image Gallery Layout */
+  .image-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .image-item {
+    position: relative;
+  }
+
+  /* Image Style */
+  .image-item img {
+    width: 100%;
+    height: auto;
+    border-radius: 10px;
+    transition: transform 0.3s ease;
+  }
+
+  /* Hover Effect */
+  .image-item:hover img {
+    transform: scale(1.05);
+  }
+
+  /* Preview Bar */
+  .preview-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+    color: #fff;
+    text-align: center;
+    padding: 10px 0;
+    display: none;
+  }
+
+  .image-item:hover .preview-bar {
+    display: block;
+  }
+
+  /* Responsiveness */
+  @media (max-width: 768px) {
+    .image-gallery {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 480px) {
+    .image-gallery {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

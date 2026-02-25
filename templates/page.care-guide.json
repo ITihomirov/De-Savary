@@ -1,0 +1,255 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "rich_text_A8UHaK": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_XwcBML": {
+          "type": "heading",
+          "settings": {
+            "heading": "Care Guide",
+            "heading_size": "h1"
+          }
+        },
+        "text_j7fR9w": {
+          "type": "text",
+          "settings": {
+            "text": "<p>At de Savary London, each of our jackets and coats are crafted from high quality fabrics. For best care to preserve texture, softness and longevity of these delicate fabrics, it’s essential to follow our care recommendations.</p>"
+          }
+        },
+        "button_YdFi6k": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_XwcBML",
+        "text_j7fR9w",
+        "button_YdFi6k"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "rich_text_jzW6mJ": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_8pnCqm": {
+          "type": "heading",
+          "settings": {
+            "heading": "Suede care",
+            "heading_size": "h1"
+          }
+        },
+        "text_kDrjUn": {
+          "type": "text",
+          "settings": {
+            "text": "<p>Suede is a finely crafted luxury material which will last a<br/>lifetime however it may change slightly in colour through wear adding to its beauty & charm. That being said, it does require more care than other materials in your outerwear wardrobe. </p><ul><li>Exposure to water should be avoided. If the suede does get wet we recommend immediately wiping off the water with a dry cloth.</li></ul><p></p><ul><li>If exposed to water this can darken the suede temporarily & should return to the original colour after drying. Once dried, we recommend brushing gently with a suede brush. </li></ul><p></p><ul><li>It is best to avoid contact with light coloured clothing against the suede as the dye from the leather can transfer.</li></ul><p></p><ul><li>Never put stickers on your de Savary London coat.</li></ul><p></p><ul><li>Keep away from intense or direct heat.</li></ul><p></p><ul><li>Store in a cool & dry location, ideally in your de Savary London coat bag.</li></ul><p></p><ul><li>Do not dry clean</li></ul><p></p><p></p>"
+          }
+        },
+        "button_tHqyjJ": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Suede Outerwear",
+            "button_link": "shopify://collections/suede",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_8pnCqm",
+        "text_kDrjUn",
+        "button_tHqyjJ"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "image_with_text_WkiyDe": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_XXJ7Jy": {
+          "type": "heading",
+          "settings": {
+            "heading": "Leather",
+            "heading_size": "h1"
+          }
+        },
+        "text_M9EBtA": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Keep your piece dry. Avoid wearing in the rain and do not submerge in water. If the leather does get wet we recommend immediately wiping off the water with a dry cloth.<br/><br/></li><li>Keep away from intense or direct heat.<br/><br/></li><li>Never put stickers on your jacket.<br/><br/></li><li>Remove light stains with leather wipes.<br/><br/></li><li>Hang your jacket in a dry and cool place with a padded hanger to avoid wrinkling the material. </li></ul><p><br/></p><p></p><p></p><p></p>",
+            "text_style": "body"
+          }
+        },
+        "button_8h3UgY": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Leather Outerwear",
+            "button_link": "shopify://collections/leather",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_XXJ7Jy",
+        "text_M9EBtA",
+        "button_8h3UgY"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/2.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_text_KL3UV7": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_GGyyPJ": {
+          "type": "heading",
+          "settings": {
+            "heading": "Mongolian Sheepskin",
+            "heading_size": "h1"
+          }
+        },
+        "text_9AHCDR": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Keep your piece dry. Avoid wearing in the rain and do not submerge in water.<br/><br/></li><li>Keep away from intense or direct heat.<br/><br/></li><li>For light stains, spot clean with a damn cloth and sheepskin cleaning detergent. Dab the stain and allow to air dry.</li></ul><p></p><ul><li>Store in cotton garment bag with good ventilation.</li></ul><p></p><ul><li>For a complete clean send to dry cleaners that specialises in Mongolian Sheepskin. </li></ul><p><br/></p><p></p>",
+            "text_style": "body"
+          }
+        },
+        "button_BVinJK": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Mongolian Outerwear",
+            "button_link": "shopify://collections/mongolian-coats",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_GGyyPJ",
+        "text_9AHCDR",
+        "button_BVinJK"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/4.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "image_with_text_LWe78d": {
+      "type": "image-with-text",
+      "blocks": {
+        "heading_w3CwCP": {
+          "type": "heading",
+          "settings": {
+            "heading": "Wool",
+            "heading_size": "h1"
+          }
+        },
+        "text_jfXbYk": {
+          "type": "text",
+          "settings": {
+            "text": "<ul><li>Keep your piece dry. Avoid wearing in the rain to maintain shape and fabric quality.<br/><br/></li><li>Keep away from intense or direct heat.<br/><br/></li><li>For light clean and maintenance, gently use a lint brush and shaver.</li></ul><p></p><ul><li>Blot spills immediately to remove moisture.</li></ul><p></p><ul><li>Store in cotton garment bag with good ventilation.</li></ul><p></p><ul><li>For a complete clean send to dry cleaners.</li></ul><p></p>",
+            "text_style": "body"
+          }
+        },
+        "button_3kfp6k": {
+          "type": "button",
+          "settings": {
+            "button_label": "Shop Wool Outerwear",
+            "button_link": "shopify://collections/wool",
+            "button_style_secondary": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_w3CwCP",
+        "text_jfXbYk",
+        "button_3kfp6k"
+      ],
+      "settings": {
+        "image": "shopify://shop_images/3.png",
+        "height": "adapt",
+        "desktop_image_width": "medium",
+        "layout": "image_first",
+        "desktop_content_position": "top",
+        "desktop_content_alignment": "left",
+        "content_layout": "no-overlap",
+        "section_color_scheme": "",
+        "color_scheme": "",
+        "image_behavior": "none",
+        "mobile_content_alignment": "left",
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": [
+    "main",
+    "rich_text_A8UHaK",
+    "rich_text_jzW6mJ",
+    "image_with_text_WkiyDe",
+    "image_with_text_KL3UV7",
+    "image_with_text_LWe78d"
+  ]
+}

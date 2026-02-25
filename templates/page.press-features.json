@@ -1,0 +1,146 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "as_seen_on_w6ynBh": {
+      "type": "as-seen-on",
+      "blocks": {
+        "image_ThdP6E": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Press_Sheerluxe_2.png",
+            "link": "shopify://products/cream-fitted-wool-jacket",
+            "product_link": "cream-fitted-wool-jacket",
+            "custom_text": "SHEERLUXE",
+            "custom_text_link": "https://sheerluxe.com/fashion/shopping/summer-office-workwear?utm_campaign=Wednesday%209th%20July%202025&utm_content=FASHION&utm_term=Daily&utm_medium=email&utm_source=Adestra"
+          }
+        },
+        "image_qHfAMC": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Press_Vogue_1.png",
+            "link": "shopify://products/cream-fitted-wool-jacket",
+            "product_link": "cream-fitted-wool-jacket",
+            "custom_text": "VOGUE AU",
+            "custom_text_link": "https://www.vogue.com.au/fashion/news/wimbledon-fashion-2025/image-gallery/9ce84eaa615e294ff7b6cd35aedeba2c"
+          }
+        },
+        "image_Jc3BE4": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Press_Sheerluxe_1.png",
+            "link": "https://sheerluxe.com/fashion/designer/34-luxe-pieces-we-love",
+            "product_link": "cream-fitted-wool-jacket",
+            "custom_text": "SHEERLUXE",
+            "custom_text_link": "https://sheerluxe.com/fashion/designer/34-luxe-pieces-we-love"
+          }
+        },
+        "image_qQXKRi": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/Press_Elle_1.png",
+            "link": "shopify://products/cream-pinstripe-blazer",
+            "product_link": "cream-pinstripe-blazer",
+            "custom_text": "ELLE",
+            "custom_text_link": "https://www.elle.com/uk/fashion/what-to-wear/g29534510/wedding-suits-women/"
+          }
+        },
+        "image_QVmVFU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AS_SEEN_ON_Images.png",
+            "link": "shopify://products/brown-mongolian-coat",
+            "product_link": "brown-mongolian-coat",
+            "custom_text": "ELLE",
+            "custom_text_link": "https://www.elle.com/uk/fashion/g64160378/best-coat-brands/"
+          }
+        },
+        "image_647Y6A": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AS_SEEN_ON_1.jpg",
+            "link": "shopify://collections/bottoms",
+            "product_link": "burgundy-leather-maxi-skirt",
+            "custom_text": "SHEERLUXE",
+            "custom_text_link": "https://sheerluxe.com/fashion/inspiration/the-round-up-coloured-leather"
+          }
+        },
+        "image_RaQRDP": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/AS_SEEN_ON.jpg",
+            "link": "shopify://products/brown-suede-blazer",
+            "product_link": "brown-suede-blazer",
+            "custom_text": "SHEERLUXE",
+            "custom_text_link": "https://sheerluxe.com/fashion/inspiration/the-fashion-teams-save-spend-picks"
+          }
+        },
+        "image_y8xtqN": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PRESS-FEATURES-3.jpg",
+            "link": "shopify://products/brown-suede-blazer",
+            "product_link": "brown-suede-blazer",
+            "custom_text": "WHO WHAT WEAR",
+            "custom_text_link": "https://www.whowhatwear.com/uk"
+          }
+        },
+        "image_fzkMbF": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PRESS-FEATURES-2.jpg",
+            "link": "shopify://products/burgundy-leather-coat",
+            "product_link": "burgundy-leather-coat",
+            "custom_text": "MARIE CLAIRE",
+            "custom_text_link": "https://www.marieclaire.co.uk/fashion/shopping/outwear-brands"
+          }
+        },
+        "image_KTNTDU": {
+          "type": "image",
+          "settings": {
+            "image": "shopify://shop_images/PRESS-FEATURES-1.jpg",
+            "link": "shopify://products/khaki-suede-trench-coat",
+            "product_link": "khaki-suede-trench-coat",
+            "custom_text": "GLAMOUR",
+            "custom_text_link": "https://www.glamourmagazine.co.uk/gallery/what-the-glamour-fashion-team-are-shopping"
+          }
+        }
+      },
+      "block_order": [
+        "image_ThdP6E",
+        "image_qHfAMC",
+        "image_Jc3BE4",
+        "image_qQXKRi",
+        "image_QVmVFU",
+        "image_647Y6A",
+        "image_RaQRDP",
+        "image_y8xtqN",
+        "image_fzkMbF",
+        "image_KTNTDU"
+      ],
+      "settings": {
+        "title": "PRESS FEATURES",
+        "body_text": "<p></p><p></p>"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "as_seen_on_w6ynBh"
+  ]
+}

@@ -1,0 +1,139 @@
+{{ 'the-edit.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .the-edit--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+  @media (max-width: 768px) {
+   .the-edit--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+  {% if template.name == 'blog' %}
+    .the-edit-wrapper-bg{
+      margin-top: -59px;
+    }
+
+    @media (max-width: 768px) {
+      .the-edit-wrapper-bg {
+        margin-top: -56px;
+      }
+    }
+  {% endif %}
+</style>
+
+<div class="the-edit the-edit--{{ section.id }} {% if template.name == 'blog' %} collection-hero-wrapper {% endif %} {% if template.name == 'collection' %} collection-hero-wrapper {% endif %}" data-aos="fade-up" >
+  <div class="the-edit-wrapper-bg">
+    <div class="the-edit-wrapper">
+      <div class="the-edit-title">
+        {% if section.settings.title_image %}
+          {{ section.settings.title_image | image_url: width: 1000 | image_tag: class: 'the-edit-title-image' }}
+        {% endif %}
+      </div>
+        {%- for article in section.settings.blog.articles -%}
+          {% if forloop.index == 1 %}
+            <div class="the-edit-grid">
+              <div class="the-edit-wrapper-content">
+                <h3 class="the-edit-grid-title">{{ article.title }}</h3>
+                <div class="the-edit-grid-text">{{ article.excerpt }}</div>
+                <a href="{{ article.url }}" class="the-edit-grid-button">
+                  {{- section.settings.button_text -}}
+                </a>
+              </div>
+              {% if article.image %}
+                {{ article.image | image_url: width: 1000 | image_tag: class: 'the-edit-image' }}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag: 'the-edit-image' }}
+              {% endif %}
+            </div>
+          {% endif %}
+        {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "The edit",
+  "settings": [
+    {
+      "type": "blog",
+      "id": "blog",
+      "label": "Blog"
+    },
+    {
+      "type": "image_picker",
+      "id": "title_image",
+      "label": "Title image"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button text"
+    },
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Grid image"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 0,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 100,
+      "min": 0,
+      "max": 150,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 0,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 90,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "The edit"
+    }
+  ]
+}
+{% endschema %}

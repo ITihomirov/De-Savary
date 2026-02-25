@@ -1,0 +1,146 @@
+.hero-collection-second-video {
+  height: 564px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.hero-collection-second-desctiption {
+  color: #221f1c;
+  font-size: 16px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: 162.5%;
+}
+
+.hero-collection-second-bottom {
+  display: flex;
+  align-items: flex-start;
+  gap: 63px;
+  width: 63%;
+  margin-top: 62px;
+  margin-left: auto;
+  padding-right: 35px;
+}
+
+.hero-collection-second-icon {
+  width: 138px;
+  height: auto;
+  object-fit: contain;
+}
+
+.hero-collection-second-video-wrapper {
+  display: flex;
+}
+
+.hero-collection-second-title,
+.hero-collection-all-title {
+  color: #221f1c;
+  font-size: 45px;
+  font-style: normal;
+  font-weight: 500;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  margin-bottom: 15px;
+  text-transform: uppercase;
+}
+
+.hero-collection-second-text-wrapper {
+  padding: 0 24px;
+}
+
+.hero-collection-second-subtitle {
+  color: #221f1c;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  margin-bottom: 45px;
+}
+
+.hero-collection-all-subtitle {
+  color: #221f1c;
+  font-size: 20px;
+  font-style: normal;
+  font-weight: 600;
+  line-height: 100%;
+  letter-spacing: -0.4px;
+}
+
+.hero-collection-second {
+  margin-bottom: 185px;
+  margin-top: 107px;
+}
+
+.hero-collection-all {
+  margin: 125px 0 80px 0;
+  width: 100%;
+  padding: 0 18px;
+}
+
+@media (max-width: 1200px) {
+  .hero-collection-second-bottom {
+    width: 75%;
+  }
+}
+
+@media (max-width: 1100px) {
+  .hero-collection-second-bottom {
+    width: 80%;
+  }
+}
+
+@media (max-width: 992px) {
+  .hero-collection-second-video {
+    height: 692px;
+  }
+
+  .hero-collection-second {
+    margin-top: 83px;
+    margin-bottom: 96px;
+  }
+
+  .hero-collection-second-bottom {
+    margin-top: 50px;
+    flex-direction: column-reverse;
+    gap: 32px;
+    width: 100%;
+    padding-right: 15px;
+    padding-left: 15px;
+  }
+
+  .hero-collection-second-title,
+  .hero-collection-all-title {
+    margin-bottom: 16px;
+    font-size: 40px;
+  }
+
+  .hero-collection-second-text-wrapper {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .hero-collection-second-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 100%;
+    margin-bottom: 83px;
+  }
+
+  .hero-collection-all-subtitle {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .hero-collection-second-icon {
+    margin-left: auto;
+    margin-right: 0;
+  }
+
+  .hero-collection-all{
+    margin-top: 83px;
+    margin-bottom: 37px;
+    padding-left: 15px;
+    padding-right: 15px;
+  }
+}

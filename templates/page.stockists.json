@@ -1,0 +1,214 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 28,
+        "padding_bottom": 28
+      }
+    },
+    "stockists_4VPjJP": {
+      "type": "stockists",
+      "blocks": {
+        "item_6iNdQg": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-1.png",
+            "title": "BELFAST",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Victoria Square, Belfast, BT1 4QG</p><p>0343 777 1796</p>"
+          }
+        },
+        "item_JRqrV9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-2.png",
+            "title": "CARDIFF",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Landmark Place, Churchill Way, Cardiff, CF10 2DY</p><p>0344 332 5790</p>"
+          }
+        },
+        "item_gxJqrG": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-3.png",
+            "title": "CORK",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>113-115 St Patrick Street, Centre, Cork, T12 KRN3</p><p><a href=\"tel:0343 909 3263\" title=\"tel:0343 909 3263\">0343 909 3263</a></p>"
+          }
+        },
+        "item_XWhkLi": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-4.png",
+            "title": "DUBLIN",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Units 123 & 124 Blanchardstown Centre, Dublin, D15 EV65</p><p>0343 909 3299</p>"
+          }
+        },
+        "item_tmGbP3": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-5.png",
+            "title": "LEEDS",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>115 - 126 Briggate, Leeds, LS1 6LX</p><p>0343 909 3443</p>"
+          }
+        },
+        "item_QCFmbH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-6.png",
+            "title": "LIVERPOOL",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>15 Parker Street, Liverpool L1 1DJ</p><p>0343 777 1796</p>"
+          }
+        },
+        "item_HdK3Bk": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-7.png",
+            "title": "LONDON",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Academy House, 161-167 Oxford Street, London, W1D 2JP</p><p>0343 777 1796</p>"
+          }
+        },
+        "item_jz4mD9": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-8.png",
+            "title": "MANCHESTER",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>The Avenue, Crown Square, Spinningfields, M3 3FL</p><p> 0344 332 5787</p>"
+          }
+        },
+        "item_YrVCqk": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-9.png",
+            "title": "NEWCASTLE",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Unit 250, Metrocentre, Gateshead, NE11 9HX</p><p>0343 909 3276</p>"
+          }
+        },
+        "item_CcpAXK": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-10.png",
+            "title": "NORWICH",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Unit MSU5, Chapelfield, Norwich, NR1 3SH</p><p>343 909 3219</p>"
+          }
+        },
+        "item_R7pbCB": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-11.png",
+            "title": "NOTTINGHAM",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>11/13, Lister Gate, Nottingham, NG1 7DE</p><p>0343 909 2785</p>"
+          }
+        },
+        "item_gTrRCz": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-12.png",
+            "title": "RUSHTON",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Rushden Lakes Shopping Centre, 1 Northwalk, NN10 6FG</p><p>0343 909 2637</p>"
+          }
+        },
+        "item_BxeD4B": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-13.png",
+            "title": "THURROCK",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>Weston Avenue West, Thurrock, Essex, RM20 3LP</p><p>TEL: <a href=\"tel:0343 777 1739\" title=\"tel:0343 777 1739\">0343 777 1739</a></p>"
+          }
+        },
+        "item_CyA9P8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/stockists-14.png",
+            "title": "WATFORD",
+            "richtext": "<p><strong>FLANNELS</strong></p><p>83-87 High Street, Watford, WD17 2DQ</p><p>0343 777 1837</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_6iNdQg",
+        "item_JRqrV9",
+        "item_gxJqrG",
+        "item_XWhkLi",
+        "item_tmGbP3",
+        "item_QCFmbH",
+        "item_HdK3Bk",
+        "item_jz4mD9",
+        "item_YrVCqk",
+        "item_CcpAXK",
+        "item_R7pbCB",
+        "item_gTrRCz",
+        "item_BxeD4B",
+        "item_CyA9P8"
+      ],
+      "settings": {
+        "title": "STOCKISTS",
+        "subtitle": "Proud retail partners of FLANNELS."
+      }
+    },
+    "instafeed_P8tdiW": {
+      "type": "instafeed",
+      "blocks": {
+        "item_CUnTh8": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_96rJcW": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_GGrf8E": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_TXRTXm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_xjg8UF": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_CUnTh8",
+        "item_96rJcW",
+        "item_GGrf8E",
+        "item_TXRTXm",
+        "item_xjg8UF"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 150,
+        "padding_bottom": 100,
+        "padding_top_mobile": 100,
+        "padding_bottom_mobile": 90
+      }
+    }
+  },
+  "order": [
+    "main",
+    "stockists_4VPjJP",
+    "instafeed_P8tdiW"
+  ]
+}

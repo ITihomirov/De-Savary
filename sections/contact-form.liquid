@@ -1,0 +1,140 @@
+{{ 'section-contact-form.css' | asset_url | stylesheet_tag }}
+
+<div class="main-contact-page" data-aos="fade-up">
+  <div class="contact main-contact-wrapper">
+    {%- liquid
+      assign contact_form_class = 'isolate'
+      if settings.animations_reveal_on_scroll
+        assign contact_form_class = 'isolate scroll-trigger animate--slide-in'
+      endif
+    -%}
+    {%- form 'contact', id: 'ContactForm', class: contact_form_class -%}
+      {%- if form.posted_successfully? -%}
+        <h2 class="form-status form-status--successfully form-status-list form__message" tabindex="-1" autofocus>
+          {{ 'templates.contact.form.post_success' | t }}
+        </h2>
+      {%- elsif form.errors -%}
+        <div class="form__message form__error">
+          <h2 class="form-status form-status-error caption-large" role="alert" tabindex="-1" autofocus>
+            Please complete all mandatory fields as highlighted
+          </h2>
+        </div>
+        {% comment %} <ul class="form-status-list caption-large" role="list">
+          <li>
+            <a href="#ContactForm-email" class="link">
+              {{ form.errors.translated_fields.email | capitalize }}
+              {{ form.errors.messages.email }}
+            </a>
+          </li>
+        </ul> {% endcomment %}
+      {%- endif -%}
+      <div class="contact-contact__fields">
+        <div class="contact-contact__fields-item">
+          <input
+            class="field__input contact-page-field__input"
+            autocomplete="name"
+            aria-required="true"
+            type="text"
+            id="ContactForm-name"
+            name="contact[{{ 'templates.contact.form.name' | t }}]"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="Name here"
+            required
+          >
+          <span class="textarea-field__span">Enter your name (required)</span>
+        </div>
+        <div class="field--with-error ">
+          <input
+            autocomplete="email"
+            type="email"
+            id="ContactForm-email"
+            class="field__input contact-page-field__input"
+            name="contact[email]"
+            spellcheck="false"
+            autocapitalize="off"
+            value="{% if form.email %}{{ form.email }}{% elsif customer %}{{ customer.email }}{% endif %}"
+            aria-required="true"
+            {% if form.errors contains 'email' %}
+              aria-invalid="true"
+              aria-describedby="ContactForm-email-error"
+            {% endif %}
+            placeholder="Email here"
+          >
+          <span class="textarea-field__span" {%- if form.errors contains 'email' -%}style="color: #850101 !important; opacity: 1 !important;"{%- endif -%}>Enter your email address (required)</span>
+          {% comment %} {%- if form.errors contains 'email' -%}
+            <small class="contact__field-error" id="ContactForm-email-error">
+              <span class="visually-hidden">{{ 'accessibility.error' | t }}</span>
+              <span class="form__message">
+                {%- render 'icon-error' -%}
+                {{- form.errors.translated_fields.email | capitalize }}
+                {{ form.errors.messages.email -}}
+              </span>
+            </small>
+          {%- endif -%} {% endcomment %}
+        </div>
+      </div>
+      <div class="contact-contact__fields">
+        <div class="contact-contact__fields-item">
+          <input
+            type="tel"
+            id="ContactForm-phone"
+            class="field__input contact-page-field__input"
+            autocomplete="tel"
+            name="contact[{{ 'templates.contact.form.phone' | t }}]"
+            pattern="[0-9\-]*"
+            value="{% if form.phone %}{{ form.phone }}{% elsif customer %}{{ customer.phone }}{% endif %}"
+            placeholder="Phone here"
+          >
+          <span class="textarea-field__span">Enter your phone number</span>
+        </div>
+        <div class="contact-contact__fields-item">
+          <input
+            class="field__input contact-page-field__input"
+            autocomplete="order"
+            type="text"
+            id="ContactForm-order"
+            name="contact[order]"
+            value="{% if form.name %}{{ form.name }}{% elsif customer %}{{ customer.name }}{% endif %}"
+            placeholder="Order No."
+          >
+          <span class="textarea-field__span">Enter your order number </span>
+
+        </div>
+      </div>
+
+      <div class="textarea-field">
+        <label class="textarea-field__label " for="ContactForm-body"> Message here </label>
+        <textarea
+          rows="10"
+          id="ContactForm-body"
+          class="text-area field__input contact-page-text-area"
+          name="contact[{{ 'templates.contact.form.comment' | t }}]"
+          placeholder=""
+          required
+        >
+          {{- form.body -}}
+        </textarea>
+        <span class="textarea-field__span">Enter your enquiry details (required)</span>
+      </div>
+      <div class=" contact-page-button-wrapper">
+        <button type="submit" class="contact-page-button">Submit enquiry</button>
+      </div>
+    {%- endform -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "t:sections.contact-form.name",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "presets": [
+    {
+      "name": "t:sections.contact-form.presets.name"
+    }
+  ]
+}
+{% endschema %}

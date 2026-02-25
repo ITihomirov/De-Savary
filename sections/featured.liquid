@@ -1,0 +1,130 @@
+{{ 'featured.css' | asset_url | stylesheet_tag }}
+
+<style>
+  .featured--{{ section.id }} {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+
+  @media (max-width: 768px) {
+   .featured--{{ section.id }} {
+        padding-top: {{ section.settings.padding_top_mobile }}px;
+        padding-bottom: {{ section.settings.padding_bottom_mobile }}px;
+    }
+  }
+</style>
+<div class="featured featured--{{ section.id }}" data-aos="fade-up">
+  <div class="featured__header">
+    <h2 class="featured__title">
+      {% if section.settings.title != blank %}
+        {{ section.settings.title }}
+      {% else %}
+        {{ section.settings.collection1.title }}
+      {% endif %}
+    </h2>
+    <a href="{{ section.settings.collection1.url }}" class="featured__link">VIEW COLLECTION</a>
+  </div>
+  <div class="featured-swiper swiper">
+    <div class="swiper-wrapper">
+      {% for product in section.settings.collection1.products %}
+        {%- comment %}<locksmith:fa88>{% endcomment -%}
+          {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: section.settings.collection1, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+        {%- comment %}</locksmith:fa88>{% endcomment -%}
+        <div class="swiper-slide">
+          {% render 'main-product-card', item: product, show_tag: true, show_price: true, show_compare_at_price: true %}
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  const swiperFeaturedCollection = () => {
+    const swiperFeatured = document.querySelector('.featured-swiper');
+
+    if (swiperFeatured) {
+      new Swiper(swiperFeatured, {
+        slidesPerView: 1.5,
+        spaceBetween: 0,
+        breakpoints: {
+          1100: {
+            slidesPerView: 4,
+          },
+          992: {
+            slidesPerView: 3.3,
+          },
+          768: {
+            slidesPerView: 2.3,
+          },
+        },
+      });
+    }
+  };
+
+  swiperFeaturedCollection();
+
+  document.addEventListener('shopify:section:load', swiperFeaturedCollection);
+</script>
+
+{% schema %}
+{
+  "name": "Featured products",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "collection",
+      "id": "collection1",
+      "label": "Collection"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "default": 100,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "default": 106,
+      "min": 0,
+      "max": 120,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_top_mobile",
+      "label": "Padding top mobile",
+      "default": 90,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom_mobile",
+      "label": "Padding bottom mobile",
+      "default": 88,
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "unit": "px"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured products"
+    }
+  ]
+}
+{% endschema %}

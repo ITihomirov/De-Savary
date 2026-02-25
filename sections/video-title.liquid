@@ -1,0 +1,82 @@
+{{ 'video-title.css' | asset_url | stylesheet_tag }}
+
+{% if section.settings.video != blank %}
+  <div class="video-title__video-wrapper" data-aos="fade-up">
+    {{-
+      section.settings.video
+      | video_tag: class: 'video-title__video', playsinline: true, muted: true, loop: true, autoplay: false, controls: true
+    -}}
+
+    <div class="video-title__image-wrapper">
+      {{ section.settings.preview_image | image_url: width: master | image_tag: class: 'video-title__image' }}
+      {{ section.settings.preview_image_mobile | image_url: width: master | image_tag: class: 'video-title__image video-title__image--mobile' }}
+      <div class="video-title__content-wrapper">
+        <h2 class="video-title__title">
+          {{ section.settings.title }}
+        </h2>
+        <button class="video-title__button">
+          {% render 'icons' with 'play' %}
+          <span>Play video</span>
+        </button>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const video = document.querySelector('.video-title__video');
+    const button = document.querySelector('.video-title__button');
+    const contentWrapper = document.querySelector('.video-title__image-wrapper');
+
+    button.addEventListener('click', function () {
+      if (video.paused) {
+        video.play();
+        contentWrapper.classList.add('active');
+        video.classList.add('active');
+      }
+    });
+
+    // video.addEventListener('click', function () {
+    //   if (!video.paused) {
+    //     video.pause();
+    //     contentWrapper.classList.remove('active');
+    //     video.classList.remove('active');
+    //   }
+    // });
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Video with title",
+  "class": "video-title",
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Video"
+    },
+    {
+      "type": "image_picker",
+      "id": "preview_image",
+      "label": "Poster image"
+    },
+    {
+      "type": "image_picker",
+      "id": "preview_image_mobile",
+      "label": "Poster image mobile"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with title"
+    }
+  ]
+}
+{% endschema %}

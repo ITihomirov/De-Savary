@@ -1,0 +1,82 @@
+{{ 'hero-collection-first.css' | asset_url | stylesheet_tag }}
+
+{% assign images = collection.metafields.custom.images_for_hero.value %}
+
+<div class="hero-collection-first">
+  <div class="hero-collection-first-wrapper">
+    <div class="hero-collection-first-main-left">
+      <div class="hero-collection-first-left">
+        <h1 class="hero-collection-first-title">{{ collection.title }}</h1>
+        <p class="hero-collection-first-subtitle">{{ collection.metafields.custom.subtitle }}</p>
+      </div>
+      <div class="hero-collection-first-left-main">
+        <div class="hero-collection-first-desctiption">
+          {% if collection.metafields.custom.description != blank %}
+            {{ collection.metafields.custom.description }}
+          {% else %}
+            {{ collection.description }}
+          {% endif %}
+        </div>
+        <div class="hero-collection-first-images desktop">
+          {% for item1 in images %}
+            {% if forloop.index == 2 %}
+              {{ item1 | image_url: width: 500 | image_tag: class: 'hero-collection-first-icon' }}
+            {% endif %}
+          {% endfor %}
+          {% for item in images %}
+            {% if forloop.index == 1 %}
+              <div class="parallax-container">
+                {{ item | image_url: width: 500 | image_tag: class: 'hero-collection-first-image' }}
+              </div>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+    <div class="hero-collection-first-main-right">
+      {% assign video = collection.metafields.custom.video_for_collection_page.value %}
+      {{-
+        video
+        | video_tag: class: 'hero-collection-first-main-image', playsinline: true, muted: true, loop: true, autoplay: true
+      -}}
+      <div class="hero-collection-first-images mobile">
+        {% for item in images %}
+          {% if forloop.index == 1 %}
+            <div class="parallax-container">
+              {{ item | image_url: width: 500 | image_tag: class: 'hero-collection-first-image' }}
+            </div>
+          {% endif %}
+        {% endfor %}
+        {% for item1 in images %}
+          {% if forloop.index == 2 %}
+            {{ item1 | image_url: width: 500 | image_tag: class: 'hero-collection-first-icon' }}
+          {% endif %}
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  document.addEventListener('scroll', function() {
+  const scrolled = window.pageYOffset;
+  const parallaxImages = document.querySelectorAll('.parallax-container .hero-collection-first-image');
+  parallaxImages.forEach(function(parallax) {
+    const offset = scrolled * 0.1;
+    parallax.style.transform = 'translateY(' + offset + 'px)';
+  });
+});
+
+</script>
+
+{% schema %}
+{
+  "name": "Collection hero 1",
+  "class": "collection-hero-wrapper",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Collection hero 1"
+    }
+  ]
+}
+{% endschema %}

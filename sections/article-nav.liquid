@@ -1,0 +1,110 @@
+{{ 'section-main-blog.css' | asset_url | stylesheet_tag }}
+
+{% assign currentIndex = -1 %}
+{% for loopArticle in blog.articles %}
+  {% if loopArticle.id == article.id %}
+    {% assign currentIndex = forloop.index0 %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+{% assign previousArticle = null %}
+{% assign nextArticle = null %}
+
+{% if currentIndex > 0 %}
+  {% assign previousIndex = currentIndex | minus: 1 %}
+  {% assign previousArticle = blog.articles[previousIndex] %}
+{% endif %}
+
+{% assign maxIndex = blog.articles.size | minus: 1 %}
+
+{% if currentIndex < maxIndex %}
+  {% assign nextIndex = currentIndex | plus: 1 %}
+  {% assign nextArticle = blog.articles[nextIndex] %}
+{% endif %}
+<div class="article-navigation-main" data-aos="fade-up">
+  <div class="article-navigation-header">
+    <h2 class="article-navigation-header-title">{{ section.settings.title }}</h2>
+    <a href="{{ section.settings.url }}" class="article-navigation-header-link">{{ section.settings.text }}</a>
+  </div>
+    <div class="article-navigation">
+    {% if previousArticle %}
+        <div class="main-article-card">
+        <a href="{{ previousArticle.url }}" class="main-article-image-wrapper">
+            {% if previousArticle.image.src != blank %}
+            {{
+                previousArticle.image.src
+                | image_url: width: 1000
+                | image_tag: loading: 'lazy', class: 'main-article-image'
+            }}
+            {% else %}
+            {{ 'image' | placeholder_svg_tag: 'main-article-image' }}
+            {% endif %}
+        </a>
+        <div class="main-article-info">
+            <span class="main-article-title">{{ previousArticle.title }}</span>
+            <p class="article-navigation__excerpt">
+            {%- if previousArticle.excerpt.size > 0 -%}
+                {{ previousArticle.excerpt }}
+            {%- else -%}
+                {{ previousArticle.content | strip_html | truncatewords: 185 }}
+            {%- endif -%}
+            </p>
+            <a href="{{ previousArticle.url }}" class="main-article-show-more">read more </a>
+        </div>
+        </div>
+    {% endif %}
+
+    {% if nextArticle %}
+        <div class="main-article-card">
+        <a href="{{ nextArticle.url }}" class="main-article-image-wrapper">
+            {% if nextArticle.image.src != blank %}
+            {{ nextArticle.image.src | image_url: width: 1000 | image_tag: loading: 'lazy', class: 'main-article-image' }}
+            {% else %}
+            {{ 'image' | placeholder_svg_tag: 'main-article-image' }}
+            {% endif %}
+        </a>
+        <div class="main-article-info">
+            <span class="main-article-title">{{ nextArticle.title }}</span>
+            <p class="article-navigation__excerpt">
+            {%- if nextArticle.excerpt.size > 0 -%}
+                {{ nextArticle.excerpt }}
+            {%- else -%}
+                {{ nextArticle.content | strip_html | truncatewords: 185 }}
+            {%- endif -%}
+            </p>
+            <a href="{{ nextArticle.url }}" class="main-article-show-more">read more </a>
+        </div>
+        </div>
+    {% endif %}
+    </div>
+</div>
+{% schema %}
+{
+  "name": "Article navigation",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "MORE FROM DE SAVARY"
+    },
+    {
+      "type": "url",
+      "id": "url",
+      "label": "Button URL"
+    },
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Button text",
+      "default": "VIEW ALL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Article navigation"
+    }
+  ]
+}
+{% endschema %}

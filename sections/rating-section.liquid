@@ -1,0 +1,92 @@
+{{ 'rating-section.css' | asset_url | stylesheet_tag }}
+
+<div class="rating-section" data-aos="fade-up">
+  <div class="rating-section-wrapper">
+    {% if section.settings.video != blank %}
+      <div class="rating-section-video-wrapper">
+          {{-
+            section.settings.video
+            | video_tag: class: 'rating-section-video', playsinline: true, muted: true, loop: true, autoplay: false, poster: section.settings.preview_image
+          -}}
+        <button class="rating-section-button">
+            {% render 'icons' with 'play' %}
+          <span>Play video</span>
+        </button>
+      </div>
+    {% endif %}
+    <div class="rating-section-title">
+      <span>{{ section.settings.title }}</span>
+    </div>
+    <div class="rating-section-content">
+      {% if section.settings.stars != blank %}
+        {{ section.settings.stars | image_url: width: 300 | image_tag: class: 'rating-section-image' }}
+      {% endif %}
+      <p class="rating-section-text">{{ section.settings.text }}</p>
+      <span class="rating-section-subtext">{{ section.settings.subtext }}</span>
+    </div>
+  </div>
+</div>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const video = document.querySelector('.rating-section-video');
+        const button = document.querySelector('.rating-section-button');
+
+        button.addEventListener('click', function () {
+            if (video.paused) {
+                video.play();
+                button.classList.add('active');  
+                video.classList.add('active');            
+            }
+        });
+
+        video.addEventListener('click', function () {
+            if (!video.paused) {
+                video.pause();
+                button.classList.remove('active');
+                video.classList.remove('active');    
+            }
+        });
+    });
+</script>
+
+{% schema %}
+  {
+    "name": "Rating section",
+    "settings": [
+      {
+        "type": "text",
+        "id": "title",
+        "label": "Title",
+        "default": "TRIED & TESTED BY OUR STYLISH CLIENTS"
+      },
+      {
+        "type": "video",
+        "id": "video",
+        "label": "Video"
+      },
+      {
+        "type": "image_picker",
+        "id": "stars",
+        "label": "Stars"
+      },
+      {
+        "type": "text",
+        "id": "text",
+        "label": "Content"
+      },
+      {
+        "type": "text",
+        "id": "subtext",
+        "label": "Name",
+        "default": "Zianne Codner, Nottingham"
+      }
+    ],
+    "presets": [
+      {
+        "name": "Rating section"
+      }
+    ]
+  }
+  {% endschema %}
+  

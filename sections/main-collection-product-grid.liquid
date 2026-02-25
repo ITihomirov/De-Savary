@@ -1,0 +1,176 @@
+{{ 'template-collection.css' | asset_url | stylesheet_tag }}
+{{ 'component-card.css' | asset_url | stylesheet_tag }}
+{{ 'component-price.css' | asset_url | stylesheet_tag }}
+{{ 'component-facets.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'facets.js' | asset_url }}" defer="defer"></script>
+
+<div class="main-collection-page">
+  <div style="position: relative;">
+    <div class="facets-popup-open facets-popup-open-mobile">
+      {% render 'icons' with 'filter' %}
+      <span>FILTERS</span>
+    </div>
+    {%- paginate collection.products by section.settings.products_per_page -%}
+      {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
+      <div class="facets-header__wrapper">
+        <div class="facets-header">
+          {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
+            <facet-filters-form class="facets facets-vertical-sort">
+              <form class="facets-vertical-form" id="FacetSortForm">
+                <div class="product-count-vertical" role="status">
+                  <h2 class="product-count__text">
+                    <span class="count-collection-title">{{ collection.title }}</span>
+                    <span id="ProductCountDesktop">
+                      {%- if collection.results_count -%}
+                        ({{ collection.results_count }})
+                      {%- elsif collection.products_count == collection.all_products_count -%}
+                        ({{ collection.products_count }})
+                      {%- else -%}
+                        ({{ collection.products_count }})
+                      {%- endif -%}
+                    </span>
+                  </h2>
+                  {%- render 'loading-spinner' -%}
+                </div>
+              </form>
+            </facet-filters-form>
+          {%- endif -%}
+          <div class="facets-popup-open hide-on-mobile">
+            <div class="facets-popup-open-item">
+              {% render 'icons' with 'filter' %}
+              <span>FILTERS</span>
+            </div>
+            <div class="facets-popup-open-item">
+              {% render 'icons' with 'sort' %}
+              <span>SORT</span>
+            </div>
+          </div>
+        </div>
+        <div class="filter-popup">
+          <div class="filter-popup-wrapper">
+            {%- if section.settings.enable_filtering or section.settings.enable_sorting -%}
+              <aside
+                aria-labelledby="verticalTitle"
+                class="facets-wrapper{% unless section.settings.enable_filtering %} facets-wrapper--no-filters{% endunless %}{% if section.settings.filter_type != 'vertical' %} page-width{% endif %}"
+                id="main-collection-filters"
+                data-id="{{ section.id }}"
+              >
+                {% render 'facets',
+                  results: collection,
+                  enable_filtering: section.settings.enable_filtering,
+                  enable_sorting: section.settings.enable_sorting,
+                  filter_type: section.settings.filter_type,
+                  paginate: paginate
+                %}
+              </aside>
+            {%- endif -%}
+          </div>
+        </div>
+      </div>
+      <div class="">
+        <div class="product-grid-container" id="ProductGridContainer">
+          {%- if collection.products.size == 0 -%}
+            <div class="collection collection--empty page-width" id="product-grid" data-id="{{ section.id }}">
+              <div class="loading-overlay gradient"></div>
+              <div class="title-wrapper center">
+                <h2 class="title title--primary">
+                  {{ 'sections.collection_template.empty' | t -}}
+                  <br>
+                  {{
+                    'sections.collection_template.use_fewer_filters_html'
+                    | t: link: collection.url, class: 'underlined-link link'
+                  }}
+                </h2>
+              </div>
+            </div>
+          {%- else -%}
+            <div class="collection main-collection">
+              <div class="loading-overlay gradient"></div>
+              <div id="product-grid" data-id="{{ section.id }}" class="main-product-grid">
+                {%- for product in collection.products -%}
+                  {%- comment %}<locksmith:8046>{% endcomment -%}
+                    {%- capture var %}{% render 'locksmith-variables', scope: 'subject', subject: product, subject_parent: collection, variable: 'transparent' %}{% endcapture %}{% if var == "true" %}{% else %}{% continue %}{% endif -%}
+                  {%- comment %}</locksmith:8046>{% endcomment -%}
+                  <div class="main-grid__item">
+                    <!-- Render the product card, which includes the hover effect logic -->
+                    {% render 'main-product-card', item: product, show_tag: true, show_price: true, show_compare_at_price: true %}
+                  </div>
+                {%- endfor -%}
+              </div>
+              <div id="AjaxinatePagination">
+                {% if paginate.next %}
+                  {% assign total_products = collection.products_count %}
+                  {% assign products_per_page = paginate.page_size %}
+                  {% assign current_page = paginate.current_page %}
+                  {% assign displayed_products = current_page | times: products_per_page %}
+                  {% assign remaining_products = total_products | minus: displayed_products %}
+                  <a href="{{ paginate.next.url }}" class="show-more-collection"
+                    ><span>Load More ({{ remaining_products }})</span> {% render 'icons' with 'accordion-icon' %}
+                  </a>
+                {% endif %}
+              </div>
+            </div>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endpaginate -%}
+  </div>
+</div>
+
+{{ 'ajaxinate.min.js' | asset_url | script_tag }}
+
+<script>
+  new Ajaxinate({
+    container: '#product-grid',
+    pagination: '#AjaxinatePagination',
+    loadingText: 'Loading more...',
+    method: 'click',
+  });
+</script>
+
+{% schema %}
+{
+  "name": "t:sections.main-collection-product-grid.name",
+  "class": "section",
+  "settings": [
+    {
+      "type": "range",
+      "id": "products_per_page",
+      "min": 1,
+      "max": 36,
+      "step": 1,
+      "default": 16,
+      "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.main-collection-product-grid.settings.header__1.content"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_filtering",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_filtering.label",
+      "info": "t:sections.main-collection-product-grid.settings.enable_filtering.info"
+    },
+    {
+      "type": "select",
+      "id": "filter_type",
+      "options": [
+        {
+          "value": "vertical",
+          "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+        }
+      ],
+      "default": "vertical",
+      "label": "t:sections.main-collection-product-grid.settings.filter_type.options__2.label"
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_sorting",
+      "default": true,
+      "label": "t:sections.main-collection-product-grid.settings.enable_sorting.label"
+    }
+  ]
+}
+{% endschema %}

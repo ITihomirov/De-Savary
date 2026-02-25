@@ -1,0 +1,217 @@
+{{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
+{{ 'inst-products.css' | asset_url | stylesheet_tag }}
+
+<div class="article-main-content-richtext article-main-content-richtext--products-flex article-main-content-richtext--{{ section.id }}">
+  <div
+    class="article-main-content-image--four-products-wrapper"
+  >
+    {{ section.settings.instagram }}
+  </div>
+  <div
+    class=""
+    style="flex: 1;"
+  >
+    <div class="article-main-content-richtext--flex-four-products-text">
+      {{ section.settings.title }}
+    </div>
+    <div class="article-main-content-wrapper  article-main-content-wrapper--flex-products">
+      {% for block in section.blocks %}
+        {% assign product = block.settings.product %}
+        {% assign card_color_option = product.options_with_values | where: "name", "Color" | first %}
+        {% assign colors_number = card_color_option.values.size %}
+
+        <div class="main-product-card">
+          <a
+            href="{{ product.url }}"
+            class="
+              main-product-card-image-wrapper
+              main-product-card-image-wrapper--featured
+              {% if product.media.size > 1 and product.media[1].media_type == 'video' %}
+              product-card-hover
+              {% endif %}
+            "
+          >
+               {% if product.tags.size > 0 %}
+                <div class="main-product-tag__wrapper">
+                  {% for tag in product.tags %}
+                   {% assign tag_title_new = tag | downcase %}
+                   {% if settings.show_new_in == true %}
+                     {% if tag_title_new == 'new in' or tag_title_new == 'new-in' or tag_title_new == 'New in' %}
+                       <div class="main-product-tag main-product-tag--new-in">
+                         <span>{{ tag }}</span>
+                       </div>
+                     {% endif %}
+                   {% endif %}
+                  {% endfor %}
+       
+                 {% for tag in product.tags %}
+                   {% assign tag_title_pre = tag | downcase %}
+                   {% if settings.show_preorder == true %}
+                     {% if tag_title_pre == 'pre-order' or tag_title_pre == 'pre order' %}
+                       <div class="main-product-tag main-product-tag--preorder">
+                         <span>{{ tag }}</span>
+                       </div>
+                     {% endif %}
+                   {% endif %}
+                 {% endfor %}
+                 {% if product.compare_at_price != blank and product.compare_at_price != 000 and product.compare_at_price != product.price %}
+                   <div class="main-product-tag main-product-tag--sale">
+                     <span>Sale</span>
+                   </div>
+                 {% endif %}
+                 
+                    {% assign inventory_quantity = product.variants.first.inventory_quantity %}
+                    {% if inventory_quantity > 0 and inventory_quantity < 4 %}
+                       <div class="main-product-tag">
+                         <span>Last Few</span>
+                      </div>
+                    {% endif %}
+               </div>
+              {% endif %}
+            {% if product.media.size > 1 and product.media[1].media_type == 'video' %}
+              {% assign counter = 0 %}
+              {% for media in product.media %}
+                {% assign counter = counter | plus: 1 %}
+                {% if counter == 2 and product.media[1].media_type == 'video' %}
+                  {{-
+                    media
+                    | video_tag:
+                      controls: false,
+                      autoplay: true,
+                      playsinline: true,
+                      muted: true,
+                      loop: true,
+                      preload: 'metadata',
+                      class: 'main-product-image'
+                  -}}
+                {% endif %}
+              {% endfor %}
+            {% else %}
+              {% if product.featured_image != blank %}
+                {{ product.featured_image | image_url: width: 700 | image_tag: class: 'main-product-image' }}
+              {% else %}
+                {{ 'image' | placeholder_svg_tag }}
+              {% endif %}
+            {% endif %}
+          </a>
+          <div class="main-product-info">
+            <a href="{{ product.url }}" class="main-product-title">
+              <span>{{- product.title -}}</span>
+            </a>
+
+            {% assign compare_at_price = item.compare_at_price %}
+
+            {%- if compare_at_price != blank -%}
+              <div class="product-price-with-compare_at_price">
+                <s class="main-product-compare_at_price"> {{ compare_at_price | money }}</s>
+                <p class="main-product-price">
+                  {{ product.price | money }}
+                </p>
+              </div>
+            {% else %}
+              <p class="main-product-price">
+                {{ product.price | money }}
+              </p>
+            {% endif %}
+            {% if colors_number >= 1 %}
+              <p class="product-color-available">{{ colors_number }} {% if colors_number == 1 %} colour{% else %} colours{% endif %} available</p>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<style>
+   .article-main-content-richtext--products-flex.article-main-content-richtext--{{ section.id }}{
+     margin-bottom: {{ section.settings.space_bottom }}px;
+      @media (max-width:768px) {
+        margin-bottom: {{ section.settings.space_bottom_mobile }}px;
+     }
+    }
+    {% if section.settings.switch %}
+      @media (min-width:769px) {
+      .article-main-content-richtext--products-flex.article-main-content-richtext--{{ section.id }}{
+        flex-direction: row-reverse;
+       }
+    }
+   {% endif %}
+
+  {% if section.settings.switch_mobile %}
+    @media (max-width:768px) {
+      .article-main-content-richtext--products-flex.article-main-content-richtext--{{ section.id }}{
+       flex-direction: column-reverse;
+    }
+  }
+
+  {% endif %}
+</style>
+{% schema %}
+{
+  "name": "Instagram with products",
+  "class": "inst-products",
+  "settings": [
+    {
+      "type": "html",
+      "id": "instagram",
+      "label": "Instagram"
+    },
+    {
+      "type": "richtext",
+      "id": "title",
+      "label": "Title"
+    },
+    {
+      "type": "checkbox",
+      "id": "switch",
+      "label": "Switch side",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "switch_mobile",
+      "label": "Switch side for mobile",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "space_bottom",
+      "label": "Space bottom",
+      "default": 100,
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px"
+    },
+    {
+      "type": "range",
+      "id": "space_bottom_mobile",
+      "label": "Space bottom mobile",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 100
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product",
+      "name": "Product",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Instagram with products"
+    }
+  ]
+}
+{% endschema %}

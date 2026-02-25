@@ -1,0 +1,204 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "main": {
+      "type": "main-product",
+      "blocks": {
+        "title": {
+          "type": "title",
+          "settings": {}
+        },
+        "variant_picker": {
+          "type": "variant_picker",
+          "settings": {
+            "picker_type": "button",
+            "swatch_shape": "circle"
+          }
+        },
+        "description": {
+          "type": "description",
+          "settings": {}
+        },
+        "price": {
+          "type": "price",
+          "settings": {}
+        },
+        "buy_buttons": {
+          "type": "buy_buttons",
+          "settings": {
+            "show_dynamic_checkout": false,
+            "show_gift_card_recipient": false,
+            "recommended_title": "RECOMMENDED",
+            "recommended_text": "Free next day shipping for orders over £375 to UK, USA, Germany & Ireland."
+          }
+        },
+        "popups_YGnUKe": {
+          "type": "popups",
+          "settings": {
+            "details_content": "{{ product.metafields.custom.details | metafield_tag }}",
+            "size": "{{ product.metafields.custom.single_size_guide.value.column_1 | metafield_tag }}",
+            "shipping_content": "<p>All products are available for worldwide delivery. Pricing and timing for worldwide orders will be dependent on delivery destination.<br/><br/>Pre-order items follow our made to order lead-time of an estimated 7-12 working days unless stated otherwise.<br/><br/>Taxes and duties are included in the price for international orders, with no hidden fees on arrival.</p>"
+          }
+        },
+        "sticky_panel_qhJPPF": {
+          "type": "sticky_panel",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "title",
+        "variant_picker",
+        "description",
+        "price",
+        "buy_buttons",
+        "popups_YGnUKe",
+        "sticky_panel_qhJPPF"
+      ],
+      "settings": {
+        "size_guide_text": "Click to view our Care Guide",
+        "size_guide_url": "shopify://pages/care-guide",
+        "enable_sticky_info": true,
+        "constrain_to_viewport": false,
+        "sizing_conversion_text": "Click to view our International Size Conversion",
+        "sizing_conversion_url": "/pages/international-size-conversion"
+      }
+    },
+    "quality_section_brrqAF": {
+      "type": "quality-section",
+      "blocks": {
+        "item_7nC68c": {
+          "type": "item",
+          "repeater": "{{ product.metafields.custom.qualty_data.value }}",
+          "settings": {
+            "image": "{{ block.repeater.image.value }}",
+            "title": "{{ block.repeater.title.value }}",
+            "content": "<p>{{ block.repeater.content | metafield_tag }}</p>"
+          }
+        }
+      },
+      "block_order": [
+        "item_7nC68c"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "QUALITY IN EVERY DETAIL"
+      }
+    },
+    "article_nav_rymxr7": {
+      "type": "article-nav",
+      "custom_css": [],
+      "settings": {
+        "title": "Need help with sizing? Browse our fit guide",
+        "url": "shopify://blogs/news/the-fit-guide-suede-trench-coat",
+        "text": "READ NOW"
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "heading": "Recommended For You"
+      }
+    },
+    "italic_text_wPKFje": {
+      "type": "italic-text",
+      "disabled": true,
+      "settings": {
+        "richtext": "<p>Need help with sizing?</p><p>Read our latest fit guide for the Suede Trench Coat.</p>",
+        "text": ""
+      }
+    },
+    "shop_collections_8TxGGc": {
+      "type": "shop-collections",
+      "blocks": {
+        "item_Wc47wN": {
+          "type": "item",
+          "settings": {
+            "collection": "bestsellers"
+          }
+        },
+        "item_PXDcMD": {
+          "type": "item",
+          "settings": {
+            "collection": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_Wc47wN",
+        "item_PXDcMD"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "SHOP COLLECTIONS",
+        "logo": "shopify://shop_images/Artwork1.svg",
+        "collection1": "blazers",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 100,
+        "padding_bottom_mobile": 100
+      }
+    },
+    "hero_section_qxyyqp": {
+      "type": "hero-section",
+      "disabled": true,
+      "settings": {
+        "title": "The Fit Guide",
+        "image": "shopify://shop_images/Suede_Trench_Coat.png"
+      }
+    },
+    "collage_FEBNBD": {
+      "type": "collage",
+      "disabled": true,
+      "settings": {
+        "heading": "",
+        "heading_size": "h1",
+        "desktop_layout": "left",
+        "mobile_layout": "collage",
+        "card_styles": "product-card-wrapper",
+        "color_scheme": "",
+        "padding_top": 0,
+        "padding_bottom": 40
+      }
+    },
+    "get_in_touch_bmQjMn": {
+      "type": "get-in-touch",
+      "blocks": {
+        "item_CPneGp": {
+          "type": "item",
+          "settings": {
+            "text": "Read Now",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_CPneGp"
+      ],
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "subtitle": "Need help with sizing?",
+        "text": "Discover our latest fit guide for the Suede Trench Coat."
+      }
+    }
+  },
+  "order": [
+    "main",
+    "quality_section_brrqAF",
+    "article_nav_rymxr7",
+    "related-products",
+    "italic_text_wPKFje",
+    "shop_collections_8TxGGc",
+    "hero_section_qxyyqp",
+    "collage_FEBNBD",
+    "get_in_touch_bmQjMn"
+  ]
+}

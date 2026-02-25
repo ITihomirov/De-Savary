@@ -1,0 +1,76 @@
+{{ 'about-section.css' | asset_url | stylesheet_tag }}
+
+<div class="logo-section" data-aos="fade-up">
+  <span class="logo-section-title">
+    {{ section.settings.title }}
+  </span>
+  <div class="logo-section-wrapper">
+    {% for block in section.blocks %}
+      <style>
+        .logo-section-item--{{ block.id }} .logo-section-logo, .logo-section-item--{{ block.id }} {
+            height: {{ block.settings.height }}px;
+        }
+
+        @media(max-width: 768px){
+            .logo-section-item--{{ block.id }} .logo-section-logo, .logo-section-item--{{ block.id }} {
+                height: {{ block.settings.height_mobile }}px;
+            }
+        }
+      </style>
+      <div class="logo-section-item logo-section-item--{{ block.id }}">
+        {{ block.settings.logo | image_url: width: 300 | image_tag: class: 'logo-section-logo' }}
+      </div>
+    {% endfor %}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Logo section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Logo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "Image"
+        },
+        {
+          "type": "range",
+          "id": "height",
+          "label": "Height logo",
+          "default": 20,
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px"
+        },
+        {
+          "type": "range",
+          "id": "height_mobile",
+          "label": "Height logo (mobile)",
+          "default": 20,
+          "min": 10,
+          "max": 30,
+          "step": 1,
+          "unit": "px"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Logo section"
+    }
+  ]
+}
+{% endschema %}

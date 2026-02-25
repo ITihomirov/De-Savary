@@ -1,0 +1,137 @@
+.stockists {
+  padding: 125px 20px 0 20px;
+}
+
+.stockists-title {
+  font-style: normal;
+  font-weight: 500;
+  font-size: clamp(40px, 4vw, 45px);
+  line-height: 100%;
+  letter-spacing: -0.4px;
+  color: #221f1c;
+  margin-bottom: 15px;
+}
+
+.stockists-subtitle {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 150%;
+  letter-spacing: -0.4px;
+  color: #221f1c;
+  margin-bottom: 82px;
+}
+
+.stockists-wrapper {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 20px;
+  row-gap: 40px;
+}
+
+.stockists-item-image {
+  transition: all 0.3s ease;
+  aspect-ratio: 439 / 278;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stockists-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.stockists-item:hover .stockists-item-image {
+  scale: 1.05;
+}
+
+.stockists-item-image-wrapper {
+  display: flex;
+  overflow: hidden;
+}
+
+.stockists-item-title {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 150%;
+  letter-spacing: -0.4px;
+  color: #000000;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #221f1c;
+  margin-bottom: 10px;
+  margin-top: 19px;
+  width: 100%;
+  display: block;
+}
+
+.stockists-item-richtext strong {
+  font-style: normal;
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 162%;
+  color: #0d0d0d;
+}
+
+.stockists-item-richtext p , .stockists-item-richtext a{
+  font-style: normal;
+  font-weight: 400;
+  font-size: 12px;
+  line-height: 167%;
+  color: #0d0d0d;
+  text-decoration: none;
+}
+
+.stockists-item-richtext a:hover{
+    text-decoration: underline;
+}
+
+
+@media (max-width: 992px) {
+  .stockists {
+    padding: 83px 16px 0 16px;
+  }
+
+  .stockists-title {
+    margin-bottom: 11px;
+  }
+
+  .stockists-subtitle {
+    font-size: 16px;
+    line-height: 162%;
+    margin-bottom: 87px;
+  }
+
+  .stockists-wrapper {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .stockists-item-title {
+    line-height: 120%;
+    padding-bottom: 13px;
+    margin-top: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .stockists-item-info {
+    padding: 0 16px;
+  }
+
+  .stockists {
+    padding: 83px 0 0 0;
+  }
+
+  .stockists-wrapper {
+    grid-template-columns: repeat(1, 1fr);
+    column-gap: 36px;
+  }
+
+  .stockists-title, .stockists-subtitle{
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+
+}

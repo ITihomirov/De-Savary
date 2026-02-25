@@ -1,0 +1,161 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "hero_section_pNtUng": {
+      "type": "hero-section",
+      "settings": {
+        "title": "Visit our London showroom",
+        "image": "shopify://shop_images/show-room_e937b6c6-1f02-45c8-8bad-4fe953758496.png",
+        "image_mobile": "shopify://shop_images/240725_LUXEANDCO_DESAVARY-SHOT_04-1163_1.jpg"
+      }
+    },
+    "rich_text_c9dxg4": {
+      "type": "rich-text",
+      "blocks": {
+        "heading_nH6BA3": {
+          "type": "heading",
+          "disabled": true,
+          "settings": {
+            "heading": "Talk about your brand",
+            "heading_size": "h1"
+          }
+        },
+        "text_i6wihG": {
+          "type": "text",
+          "settings": {
+            "text": "<h5>Showroom bookings available from 10am-4pm | Monday - Thursday</h5>"
+          }
+        },
+        "button_yLLtJz": {
+          "type": "button",
+          "disabled": true,
+          "settings": {
+            "button_label": "Button label",
+            "button_link": "",
+            "button_style_secondary": false,
+            "button_label_2": "",
+            "button_link_2": "",
+            "button_style_secondary_2": false
+          }
+        }
+      },
+      "block_order": [
+        "heading_nH6BA3",
+        "text_i6wihG",
+        "button_yLLtJz"
+      ],
+      "settings": {
+        "desktop_content_position": "center",
+        "content_alignment": "center",
+        "color_scheme": "",
+        "full_width": true,
+        "padding_top": 40,
+        "padding_bottom": 52
+      }
+    },
+    "get_in_touch_VDPG7X": {
+      "type": "get-in-touch",
+      "disabled": true,
+      "settings": {
+        "title": "",
+        "subtitle": "Showroom bookings available from 10am-4pm | Monday - Thursday",
+        "text": ""
+      }
+    },
+    "get_in_touch_yzGr7y": {
+      "type": "get-in-touch",
+      "blocks": {
+        "item_LzjKtA": {
+          "type": "item",
+          "settings": {
+            "text": "press@desavarylondon.com",
+            "url": ""
+          }
+        }
+      },
+      "block_order": [
+        "item_LzjKtA"
+      ],
+      "settings": {
+        "title": "",
+        "subtitle": "Book your next appointment.",
+        "text": "To book your private viewing in our Parson Green London office, please email us with your preferred dates and times, along with the specific pieces and sizes you’d like to explore. Please note that our showroom exclusively displays sample pieces, so while you can view our collection up close, we do not hold stock for direct purchase, although we are happy to help you place an online order at your appointment. We look forward to helping you experience the craftsmanship and beauty of our designs in person."
+      }
+    },
+    "main": {
+      "type": "main-page",
+      "disabled": true,
+      "settings": {
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "instafeed_ztViLQ": {
+      "type": "instafeed",
+      "blocks": {
+        "item_AhNpy4": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_Q44LGm": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_eex9Rd": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_zbKLJC": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_P4midH": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_AhNpy4",
+        "item_Q44LGm",
+        "item_eex9Rd",
+        "item_zbKLJC",
+        "item_P4midH"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 100,
+        "padding_bottom_mobile": 90
+      }
+    }
+  },
+  "order": [
+    "hero_section_pNtUng",
+    "rich_text_c9dxg4",
+    "get_in_touch_VDPG7X",
+    "get_in_touch_yzGr7y",
+    "main",
+    "instafeed_ztViLQ"
+  ]
+}

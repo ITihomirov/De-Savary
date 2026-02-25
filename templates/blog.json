@@ -1,0 +1,91 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "the_edit_Tctf9e": {
+      "type": "the-edit",
+      "settings": {
+        "blog": "news",
+        "title_image": "shopify://shop_images/Subtitle.png",
+        "title": "The Wedding Edit",
+        "text": "Wedding season is upon us. At Jane & Tash we're sharing our styling recommendations featuring our latest arrival, the Mongolian Coat. From a garden reception to a modern bridal look discover how we'd wear this wardrobe must-have.",
+        "button_text": "READ MORE",
+        "image": "shopify://shop_images/the-edit.png",
+        "padding_top": 0,
+        "padding_bottom": 100,
+        "padding_top_mobile": 0,
+        "padding_bottom_mobile": 50
+      }
+    },
+    "main": {
+      "type": "main-blog",
+      "settings": {
+        "articles_per_page": 6,
+        "show_filters": true
+      }
+    },
+    "instafeed_3X6W66": {
+      "type": "instafeed",
+      "blocks": {
+        "item_TjdiTV": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta1.png"
+          }
+        },
+        "item_iGNPxU": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta2.png"
+          }
+        },
+        "item_qTgtjp": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta3.png"
+          }
+        },
+        "item_eMtdVx": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta4.png"
+          }
+        },
+        "item_NJbWpD": {
+          "type": "item",
+          "settings": {
+            "image": "shopify://shop_images/insta5.png"
+          }
+        }
+      },
+      "block_order": [
+        "item_TjdiTV",
+        "item_iGNPxU",
+        "item_qTgtjp",
+        "item_eMtdVx",
+        "item_NJbWpD"
+      ],
+      "settings": {
+        "title": "FOLLOW US ON SOCIAL",
+        "button_url": "https://www.instagram.com/janeandtash/",
+        "button_text": "VIEW INSTA",
+        "padding_top": 100,
+        "padding_bottom": 100,
+        "padding_top_mobile": 100,
+        "padding_bottom_mobile": 20
+      }
+    }
+  },
+  "order": [
+    "the_edit_Tctf9e",
+    "main",
+    "instafeed_3X6W66"
+  ]
+}

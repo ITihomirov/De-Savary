@@ -1,0 +1,98 @@
+{{ 'our-mission.css' | asset_url | stylesheet_tag }}
+
+<div class="team-section" data-aos="fade-up" data-aos-offset="-300">
+  <h2 class="team-section-title">{{ section.settings.title }}</h2>
+  <div class="team-swiper swiper">
+    <div class="swiper-wrapper">
+      {% for block in section.blocks %}
+        <div class="swiper-slide">
+          <div class="team-section-item">
+            {{ block.settings.image | image_url: width: 1200 | image_tag: class: 'team-section-image' }}
+            <span class="team-section-name">{{ block.settings.name }}</span>
+            <p class="team-section-subtitle">{{ block.settings.subtitle }}</p>
+            <div class="team-section-links">
+                {{ block.settings.richtext }}
+            </div>
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+
+<script>
+  const swiperTeamContainer = () => {
+    const swiperTeam = document.querySelector('.team-swiper');
+
+    if (swiperTeam) {
+      new Swiper(swiperTeam, {
+        slidesPerView: 1.4,
+        spaceBetween: 17,
+        breakpoints: {
+          1100: {
+            spaceBetween: 22,
+            slidesPerView: 4,
+          },
+          992: {
+            spaceBetween: 22,
+            slidesPerView: 3.3,
+          },
+          500: {
+            spaceBetween: 22,
+            slidesPerView: 2.3,
+          },
+        },
+      });
+    }
+  };
+
+  swiperTeamContainer();
+
+  document.addEventListener('shopify:section:load', swiperTeamContainer);
+</script>
+
+{% schema %}
+{
+  "name": "De savary team",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "item",
+      "name": "Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle"
+        },
+        {
+          "type": "richtext",
+          "id": "richtext",
+          "label": "Social links"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "De savary team"
+    }
+  ]
+}
+{% endschema %}
